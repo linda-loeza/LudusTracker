@@ -25,7 +25,4 @@ public class JuegoService {
         return strategy.ordenar(juegosOriginales);
     }
 
-
-
-
 }

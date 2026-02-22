@@ -7,7 +7,7 @@ public class OrdenPorFavoritos implements IOrderingStrategy{
     @Override
     public List<Juego> ordenar(List<Juego> lista) {
         return lista.stream()
-                .filter(j -> j.isEsFavorito)
+                .filter(Juego::isEsFavorito)
                 .collect(Collectors.toList());
     }
 }

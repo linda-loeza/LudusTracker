@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Momo de tuais</title>
+</head>
+<body>
+
+<h1>Mi Biblioteca de Juegos - Ludus</h1>
+
+    <div>
+        <a th:href="@{/biblioteca(criterio='tiempo')}">Ordenar por Tiempo</a> |
+        <a th:href="@{/biblioteca(criterio='calificacion')}">Ordenar por Calificación</a> |
+        <a th:href="@{/biblioteca(criterio='favoritos')}">Ver Favoritos</a>
+    </div>
+    <table>
+        <thead>
+        <tr>
+            <th>Título</th>
+            <th>Horas</th>
+            <th>Calificación</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="juego : ${juegos}">
+            <td th:text="${juego.titulo}">Nombre del Juego</td>
+            <td th:text="${juego.horasJugadas}">0</td>
+            <td th:text="${juego.calificacion}">0.0</td>
+        </tr>
+        </tbody>
+    </table>
+</body>
+</html>
