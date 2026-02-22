@@ -26,6 +26,73 @@ Para ejecutar este proyecto localmente:
 2. Asegúrate de tener instalado el JDK 17 o superior.
 3. Ejecuta el comando: 
 4. Abre tu navegador en: `http://localhost:8081/biblioteca`
+---
+## Diagrama de Clases
+<img width="590" height="634" alt="image" src="https://github.com/user-attachments/assets/2f15078e-9518-43ab-8d63-7253fa217cf5" />
 
+codigo del diagrama:
+classDiagram
+    class JpaRepository
+        <<interface>> JpaRepository
+    class IOrderingStrategy
+        <<interface>> IOrderingStrategy
+
+    paRepository <|-- JuegoRepository : extends
+    JuegoRepository --o JuegoService : aggregation
+    IOrderingStrategy <|.. OrdenPorTiempo : implements
+    IOrderingStrategy <|.. OrdenPorCalificacion : implements
+    IOrderingStrategy --o JuegoService : aggregation (Strategy)
+    JuegoService --o JuegoController : composition
+
+class Juego {
+    -id : Long
+    -titulo : String
+    -descripcion : String
+    -portadaUrl : String
+    -horasJugadas : double
+    -calificacion : double
+    -esFavorito : boolean
+    -estado : EstadoJuego
+    +getters()
+    +setters()
+}
+
+class JuegoRepository {
+    <<interface>>
+}
+
+class JuegoService {
+    -JuegoRepository repository
+    -IOrderingStrategy strategy
+    +setStrategy(IOrderingStrategy s)
+    +obtenerBibliotecaOrdenada() List~Juego~
+    +guardarJuego(Juego j) void
+}
+
+class IOrderingStrategy {
+        <<interface>>
+        +ordenar (List~Juego~ lista) List~Juego~
+    }
+
+class JuegoController {
+        -JuegoService service
+        +getLista(String criterio)
+        +postFavorito(Long id)
+}
+
+class OrdenPorTiempo { +ordenar() }
+    class OrdenPorCalificacion { +ordenar() }
+
+class EstadoJuego {
+        <<enumeration>>
+        BACKLOG
+        JUGANDO
+        COMPLETADO
+        ABANDONADO
+    }
+
+class main {
+
+}
 ---
 **Desarrollado por:** Natalia Loeza  
