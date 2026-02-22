@@ -31,69 +31,67 @@ Para ejecutar este proyecto localmente:
 <img width="827" height="943" alt="image" src="https://github.com/user-attachments/assets/b550f964-e2c5-4eff-bc70-76f27412c149" />
 
 
-codigo del diagrama:
 classDiagram
-    class JpaRepository
-        <<interface>> JpaRepository
-    class IOrderingStrategy
-        <<interface>> IOrderingStrategy
+    class JpaRepository {
+        <<interface>>
+    }
+    class IOrderingStrategy {
+        <<interface>>
+        +ordenar(List~Juego~ lista) List~Juego~
+    }
 
-    paRepository <|-- JuegoRepository : extends
+    JpaRepository <|-- JuegoRepository : extends
     JuegoRepository --o JuegoService : aggregation
     IOrderingStrategy <|.. OrdenPorTiempo : implements
     IOrderingStrategy <|.. OrdenPorCalificacion : implements
     IOrderingStrategy --o JuegoService : aggregation (Strategy)
     JuegoService --o JuegoController : composition
 
-   class Juego {
-       -id : Long
-       -titulo : String
-       -descripcion : String
-       -portadaUrl : String
-       -horasJugadas : double
-       -calificacion : double
-       -esFavorito : boolean
-       -estado : EstadoJuego
-       +getters()
-       +setters()
-   }
+    class Juego {
+        -Long id
+        -String titulo
+        -String descripcion
+        -String portadaUrl
+        -double horasJugadas
+        -double calificacion
+        -boolean esFavorito
+        -EstadoJuego estado
+        +getters()
+        +setters()
+    }
 
-   class JuegoRepository {
-       <<interface>>
-   }
+    class JuegoRepository {
+        <<interface>>
+    }
 
-   class JuegoService {
-       -JuegoRepository repository
-       -IOrderingStrategy strategy
-       +setStrategy(IOrderingStrategy s)
-       +obtenerBibliotecaOrdenada() List~Juego~
-       +guardarJuego(Juego j) void
-   }
+    class JuegoService {
+        -JuegoRepository repository
+        -IOrderingStrategy strategy
+        +setStrategy(IOrderingStrategy s)
+        +obtenerBibliotecaOrdenada() List~Juego~
+        +guardarJuego(Juego j) void
+    }
 
-   class IOrderingStrategy {
-           <<interface>>
-           +ordenar (List~Juego~ lista) List~Juego~
-       }
-   
-   class JuegoController {
-           -JuegoService service
-           +getLista(String criterio)
-           +postFavorito(Long id)
-   }
-   
-   class OrdenPorTiempo { +ordenar() }
-       class OrdenPorCalificacion { +ordenar() }
-   
-   class EstadoJuego {
-           <<enumeration>>
-           BACKLOG
-           JUGANDO
-           COMPLETADO
-           ABANDONADO
-       }
-   
-   class main {
-   
-   }
+    class JuegoController {
+        -JuegoService service
+        +getLista(String criterio)
+        +postFavorito(Long id)
+    }
+
+    class OrdenPorTiempo { 
+        +ordenar(List~Juego~ lista) List~Juego~
+    }
+    
+    class OrdenPorCalificacion { 
+        +ordenar(List~Juego~ lista) List~Juego~
+    }
+
+    class EstadoJuego {
+        <<enumeration>>
+        BACKLOG
+        JUGANDO
+        COMPLETADO
+        ABANDONADO
+    }
 ---
 **Desarrollado por:** Natalia Loeza  
