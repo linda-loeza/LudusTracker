@@ -12,13 +12,30 @@
     <div>
         <a th:href="@{/biblioteca(criterio='tiempo')}">Ordenar por Tiempo</a> |
         <a th:href="@{/biblioteca(criterio='calificacion')}">Ordenar por Calificación</a> |
+        <a th:href="@{/biblioteca(criterio='duracion')}">Ordenar por duración del juego</a> |
         <a th:href="@{/biblioteca(criterio='favoritos')}">Ver Favoritos</a>
+    </div>
+    <div style="margin-bottom: 30px; padding: 20px; border: 1px solid #ccc;">
+        <h3>Registrar Nuevo Juego</h3>
+        <form th:action="@{/biblioteca/guardar}" method="post">
+            <input type="text" name="titulo" placeholder="Título" required>
+            <input type="number" name="horasJugadas" placeholder="Horas" step="0.1">
+            <input type="number" name="duracionJuego" placeholder="Horas" step="0.1">
+            <input type="number" name="calificacion" placeholder="Calificación (0-10)" step="0.1" min="0" max="10">
+
+            <label>
+                <input type="checkbox" name="esFavorito"> ¿Es Favorito?
+            </label>
+
+            <button type="submit">Añadir a Ludus</button>
+        </form>
     </div>
     <table>
         <thead>
         <tr>
             <th>Título</th>
             <th>Horas</th>
+            <th>Duración</th>
             <th>Calificación</th>
         </tr>
         </thead>
@@ -26,6 +43,7 @@
         <tr th:each="juego : ${juegos}">
             <td th:text="${juego.titulo}">Nombre del Juego</td>
             <td th:text="${juego.horasJugadas}">0</td>
+            <td th:text="${juego.duracionJuego}">0</td>
             <td th:text="${juego.calificacion}">0.0</td>
         </tr>
         </tbody>

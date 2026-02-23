@@ -25,4 +25,10 @@ public class JuegoService {
         return strategy.ordenar(juegosOriginales);
     }
 
+    public void guardarJuego (Juego j){
+        repository.save(j);
+    }
+
+
+
 }

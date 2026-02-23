@@ -5,7 +5,8 @@ import jakarta.persistence.*;
 @Entity
 @Table(name = "juegos")
 
-public class Juego {
+public class
+Juego {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -13,6 +14,7 @@ public class Juego {
     private String descripcion;
     private String portadaUrl;
     private int horasJugadas;
+    private int duracionJuego;
     private double calificacion;
     private boolean esFavorito;
 
@@ -24,12 +26,13 @@ public class Juego {
 
     }
     //constructor normal
-    public Juego(Long id, String titulo, String descripcion, String portadaUrl, int horasJugadas, double calificacion, boolean esFavorito, EstadoJuego estado) {
+    public Juego(Long id, String titulo, String descripcion, String portadaUrl, int horasJugadas, int duracionJuego, double calificacion, boolean esFavorito, EstadoJuego estado) {
         this.id = id;
         this.titulo = titulo;
         this.descripcion = descripcion;
         this.portadaUrl = portadaUrl;
         this.horasJugadas = horasJugadas;
+        this.duracionJuego = duracionJuego;
         this.calificacion = calificacion;
         this.esFavorito = esFavorito;
         this.estado = estado;
@@ -57,6 +60,8 @@ public class Juego {
     public int getHorasJugadas() {
         return horasJugadas;
     }
+
+    public int getDuracionJuego() { return duracionJuego; }
 
     public double getCalificacion() {
         return calificacion;
@@ -91,6 +96,8 @@ public class Juego {
     public void setHorasJugadas(int horasJugadas) {
         this.horasJugadas = horasJugadas;
     }
+
+    public void setDuracionJuego(int duracionJuego) { this.duracionJuego = duracionJuego; }
 
     public void setCalificacion(double calificacion) {
         this.calificacion = calificacion;
