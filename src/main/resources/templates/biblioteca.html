@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ludus Tracker — Game Library</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #09090b;
+            --bg-panel: #121216;
+            --bg-card: #16161b;
+            --bg-input: #0c0c0f;
+            --border-subtle: #27272a;
+            --border-red: rgba(220, 38, 38, 0.35);
+            --red-primary: #dc2626;
+            --red-bright: #ef4444;
+            --red-dark: #7f1d1d;
+            --red-glow: rgba(220, 38, 38, 0.25);
+            --text-main: #fafafa;
+            --text-muted: #a1a1aa;
+            --gold: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 2rem 1.25rem 4rem;
+            background-color: var(--bg-main);
+            background-image:
+                radial-gradient(circle at 15% 0%, rgba(220, 38, 38, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 10%, rgba(127, 29, 29, 0.1) 0%, transparent 35%);
+            color: var(--text-main);
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, var(--red-primary), var(--red-dark));
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 800;
+            font-size: 1.1rem;
+            box-shadow: 0 0 18px var(--red-glow);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.65rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin: 0;
+            background: linear-gradient(90deg, #ffffff, #fca5a5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #f4f4f5;
+            margin: 0 0 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h2::before {
+            content: "";
+            display: inline-block;
+            width: 4px;
+            height: 16px;
+            background: var(--red-primary);
+            border-radius: 2px;
+            box-shadow: 0 0 8px var(--red-primary);
+        }
+
+        /* Panels */
+        .panel {
+            background: var(--bg-panel);
+            padding: 1.4rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+        }
+
+        .filtros,
+        .form-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        input,
+        select {
+            padding: 0.6rem 0.85rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-input);
+            color: var(--text-main);
+            font-size: 0.9rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--red-bright);
+            box-shadow: 0 0 0 3px var(--red-glow);
+        }
+
+        input::placeholder {
+            color: #52525b;
+        }
+
+        /* Buttons */
+        button,
+        .btn {
+            background: linear-gradient(135deg, var(--red-primary), #b91c1c);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            cursor: pointer;
+            text-decoration: none;
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            transition: all 0.2s ease;
+        }
+
+        button:hover,
+        .btn:hover {
+            background: linear-gradient(135deg, var(--red-bright), var(--red-primary));
+            box-shadow: 0 0 16px var(--red-glow);
+            transform: translateY(-1px);
+        }
+
+        .btn-sec {
+            background: #1f1f24;
+            color: #e4e4e7;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .btn-sec:hover {
+            background: #27272f;
+            border-color: var(--red-primary);
+            color: #ffffff;
+            box-shadow: 0 0 12px rgba(220, 38, 38, 0.18);
+        }
+
+        .btn-danger {
+            background: transparent;
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.35);
+        }
+
+        .btn-danger:hover {
+            background: var(--red-primary);
+            color: #ffffff;
+            border-color: var(--red-primary);
+        }
+
+        .check-fav {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0.4rem 0.6rem;
+            border-radius: 6px;
+            border: 1px solid transparent;
+        }
+
+        .check-fav input[type="checkbox"] {
+            accent-color: var(--red-primary);
+            width: 16px;
+            height: 16px;
+        }
+
+        #previewPortada {
+            width: 80px;
+            height: 45px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid var(--red-primary);
+            box-shadow: 0 0 10px var(--red-glow);
+            display: none;
+        }
+
+        /* Grid & Game Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 1.35rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid var(--border-subtle);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--red-primary);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75), 0 0 20px rgba(220, 38, 38, 0.2);
+        }
+
+        .cover-wrapper {
+            position: relative;
+            width: 100%;
+            height: 175px;
+            background: #09090b;
+            overflow: hidden;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.35s ease;
+        }
+
+        .card:hover img {
+            transform: scale(1.04);
+        }
+
+        .cover-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, var(--bg-card) 2%, transparent 55%);
+        }
+
+        .fav-pill {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(9, 9, 11, 0.85);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(245, 158, 11, 0.5);
+            color: var(--gold);
+            padding: 0.2rem 0.55rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+
+        .card-body {
+            padding: 0.75rem 1.15rem 1rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.22rem 0.6rem;
+            border-radius: 5px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            background: rgba(220, 38, 38, 0.14);
+            color: #fca5a5;
+            border: 1px solid rgba(220, 38, 38, 0.4);
+        }
+
+        .card h3 {
+            margin: 0.65rem 0 0.4rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .card-desc {
+            color: var(--text-muted);
+            font-size: 0.86rem;
+            line-height: 1.45;
+            margin: 0 0 1rem;
+            min-height: 2.4em;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--border-subtle);
+            font-size: 0.85rem;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #71717a;
+        }
+
+        .stat-value {
+            font-weight: 700;
+            color: #f4f4f5;
+        }
+
+        .stat-score {
+            color: var(--red-bright);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.95rem;
+        }
+
+        .actions {
+            display: flex;
+            gap: 0.5rem;
+            padding: 0.85rem 1.15rem;
+            background: #101014;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .actions form {
+            margin: 0;
+        }
+
+        .actions button,
+        .actions .btn {
+            padding: 0.45rem 0.75rem;
+            font-size: 0.8rem;
+        }
+
+        .sort-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="brand">
+            <div class="brand-icon">LT</div>
+            <div>
+                <h1>Ludus Tracker</h1>
+                <div class="subtitle">Personal Game Vault & Telemetry</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Formulario Crear / Editar -->
+    <div class="panel">
+        <h2 th:text="${juegoForm.id != null} ? 'Modificar registro' : 'Registrar nuevo título'">Registrar nuevo título
+        </h2>
+        <form th:action="@{/biblioteca/guardar}" th:object="${juegoForm}" method="post" class="form-grid">
+            <input type="hidden" th:field="*{id}" />
+            <input type="text" id="inputTitulo" th:field="*{titulo}" placeholder="Título del juego *" required
+                style="min-width: 210px;" />
+            <button type="button" id="btnBuscarFoto" class="btn-sec" onclick="autocompletarPortada(true)">Buscar
+                portada</button>
+            <input type="text" th:field="*{descripcion}" placeholder="Sinopsis o notas" style="min-width: 220px;" />
+            <input type="url" id="inputPortada" th:field="*{portadaUrl}"
+                placeholder="URL de portada (autocompletable)" />
+            <img id="previewPortada" alt="Vista previa" onerror="this.style.display='none'" />
+            <input type="number" th:field="*{horasJugadas}" min="0" placeholder="Horas" required style="width: 95px;" />
+            <input type="number" th:field="*{calificacion}" min="0" max="10" step="0.1" placeholder="Nota (0-10)"
+                required style="width: 115px;" />
+            <select th:field="*{estado}">
+                <option th:each="est : ${estados}" th:value="${est}" th:text="${est}"></option>
+            </select>
+            <label class="check-fav"><input type="checkbox" th:field="*{esFavorito}" /> Favorito</label>
+            <button type="submit" th:text="${juegoForm.id != null} ? 'Actualizar' : 'Guardar título'"></button>
+            <a th:if="${juegoForm.id != null}" th:href="@{/biblioteca}" class="btn btn-sec">Cancelar</a>
+        </form>
+        <small id="estadoFoto" style="color: #fca5a5; display: block; margin-top: 0.6rem; font-size: 0.8rem;"></small>
+    </div>
+
+    <!-- Barra de búsqueda, filtro y ordenamiento (Patrón Strategy) -->
+    <div class="panel filtros">
+        <form th:action="@{/biblioteca}" method="get" class="filtros">
+            <input type="text" name="busqueda" th:value="${busquedaActual}" placeholder="Buscar en la bóveda..." />
+            <select name="estado">
+                <option value="">Todos los estados</option>
+                <option th:each="est : ${estados}" th:value="${est}" th:text="${est}"
+                    th:selected="${est == estadoActual}"></option>
+            </select>
+            <button type="submit">Filtrar</button>
+            <a th:href="@{/biblioteca}" class="btn btn-sec">Reset</a>
+        </form>
+
+        <div style="margin-left: auto;" class="filtros">
+            <span class="sort-label">Ordenar:</span>
+            <a th:href="@{/biblioteca(criterio='favoritos')}" class="btn btn-sec">★ Favoritos</a>
+            <a th:href="@{/biblioteca(criterio='calificacion')}" class="btn btn-sec">Calificación</a>
+            <a th:href="@{/biblioteca(criterio='tiempo')}" class="btn btn-sec">Horas</a>
+        </div>
+    </div>
+
+    <!-- Listado de juegos -->
+    <div class="grid">
+        <div class="card" th:each="juego : ${juegos}">
+            <div>
+                <div class="cover-wrapper">
+                    <img th:src="${juego.portadaUrl}" alt="Portada"
+                        onerror="this.src='https://placehold.co/600x300/121216/ef4444?text=LUDUS+TRACKER'" />
+                    <div class="cover-overlay"></div>
+                    <span class="fav-pill" th:if="${juego.esFavorito}">★ FAVORITO</span>
+                </div>
+                <div class="card-body">
+                    <span class="badge" th:text="${juego.estado}">ESTADO</span>
+                    <h3 th:text="${juego.titulo}">Título</h3>
+                    <p class="card-desc" th:text="${juego.descripcion}">Descripción</p>
+                    <div class="stats-bar">
+                        <div class="stat-item">
+                            <span class="stat-label">Tiempo jugado</span>
+                            <span class="stat-value"><span th:text="${juego.horasJugadas}">0</span> hrs</span>
+                        </div>
+                        <div class="stat-item" style="text-align: right;">
+                            <span class="stat-label">Puntuación</span>
+                            <span class="stat-score"><span th:text="${juego.calificacion}">0.0</span><span
+                                    style="font-size: 0.75rem; color: #71717a;">/10</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="actions">
+                <form th:action="@{/biblioteca/{id}/favorito(id=${juego.id})}" method="post">
+                    <button type="submit" class="btn-sec" th:text="${juego.esFavorito} ? 'Quitar ★' : '★ Fav'"></button>
+                </form>
+                <a th:href="@{/biblioteca(editarId=${juego.id})}" class="btn btn-sec">Editar</a>
+                <form th:action="@{/biblioteca/{id}/eliminar(id=${juego.id})}" method="post" style="margin-left: auto;"
+                    onsubmit="return confirm('¿Eliminar este juego de tu biblioteca?');">
+                    <button type="submit" class="btn-danger">Eliminar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const inputTitulo = document.getElementById("inputTitulo");
+        const inputPortada = document.getElementById("inputPortada");
+        const preview = document.getElementById("previewPortada");
+        const estadoFoto = document.getElementById("estadoFoto");
+
+        async function autocompletarPortada(forzar = false) {
+            const titulo = inputTitulo.value.trim();
+            if (!titulo) return;
+            if (!forzar && inputPortada.value.trim() !== "") return;
+
+            estadoFoto.textContent = "Buscando portada para '" + titulo + "'...";
+            try {
+                const res = await fetch("/api/portada?titulo=" + encodeURIComponent(titulo));
+                const data = await res.json();
+                if (data.url) {
+                    inputPortada.value = data.url;
+                    preview.src = data.url;
+                    preview.style.display = "inline-block";
+                    estadoFoto.textContent = "Portada oficial cargada.";
+                } else {
+                    estadoFoto.textContent = "No se encontró portada automática; se asignará una por defecto al guardar.";
+                }
+            } catch (e) {
+                estadoFoto.textContent = "";
+            }
+        }
+
+        inputTitulo.addEventListener("blur", () => autocompletarPortada(false));
+    </script>
+</body>
+
+</html>
