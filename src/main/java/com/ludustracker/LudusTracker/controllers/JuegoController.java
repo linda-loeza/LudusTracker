@@ -1,8 +1,10 @@
 package com.ludustracker.LudusTracker.controllers;
 
-import com.ludustracker.LudusTracker.model.EstadoJuego;
-import com.ludustracker.LudusTracker.model.Juego;
+import com.ludustracker.LudusTracker.model.*;
 import com.ludustracker.LudusTracker.service.JuegoService;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -23,19 +25,36 @@ public class JuegoController {
 
     @GetMapping({ "/", "/biblioteca" })
     public String obtenerLista(
-            @RequestParam(name = "criterio", required = false) String criterio,
+            @RequestParam(name = "criterio", required = false, defaultValue = "favoritos") String criterio,
             @RequestParam(name = "busqueda", required = false) String busqueda,
             @RequestParam(name = "estado", required = false) EstadoJuego estado,
+            @RequestParam(name = "plataforma", required = false) Plataforma plataforma,
+            @RequestParam(name = "notaMinima", required = false) Double notaMinima,
+            @RequestParam(name = "soloFavoritos", required = false) Boolean soloFavoritos,
             @RequestParam(name = "editarId", required = false) Long editarId,
             Model model) {
 
-        model.addAttribute("juegos", service.obtenerBiblioteca(criterio, busqueda, estado));
+        model.addAttribute("juegos", service.obtenerBiblioteca(
+                criterio, busqueda, estado, plataforma, notaMinima, soloFavoritos));
+        model.addAttribute("stats", service.obtenerEstadisticas());
+
+        // Conservar filtros activos en la interfaz
         model.addAttribute("criterioActual", criterio);
         model.addAttribute("busquedaActual", busqueda);
         model.addAttribute("estadoActual", estado);
-        model.addAttribute("estados", EstadoJuego.values());
-        model.addAttribute("juegoForm", (editarId != null) ? service.obtenerPorId(editarId) : new Juego());
+        model.addAttribute("plataformaActual", plataforma);
+        model.addAttribute("notaMinimaActual", notaMinima);
+        model.addAttribute("soloFavoritosActual", Boolean.TRUE.equals(soloFavoritos));
 
+        // Catálogos para los <select>
+        model.addAttribute("estados", EstadoJuego.values());
+        model.addAttribute("plataformas", Plataforma.values());
+        model.addAttribute("prioridades", Prioridad.values());
+
+        model.addAttribute("juegoForm", (editarId != null) ? service.obtenerPorId(editarId) : new Juego());
+        // Dentro de obtenerLista(...), junto a los demás model.addAttribute:
+        model.addAttribute("enCurso", service.obtenerBiblioteca(
+                "favoritos", null, EstadoJuego.JUGANDO, null, null, null));
         return "biblioteca";
     }
 
@@ -57,7 +76,18 @@ public class JuegoController {
         return "redirect:/biblioteca";
     }
 
-    // Nuevo endpoint JSON que busca la portada automáticamente en Steam
+    @PostMapping("/biblioteca/{id}/sumar-hora")
+    public String sumarHora(@PathVariable Long id) {
+        service.sumarHora(id);
+        return "redirect:/biblioteca";
+    }
+
+    @PostMapping("/biblioteca/{id}/estado")
+    public String cambiarEstado(@PathVariable Long id, @RequestParam EstadoJuego estado) {
+        service.cambiarEstado(id, estado);
+        return "redirect:/biblioteca";
+    }
+
     @GetMapping("/api/portada")
     @ResponseBody
     @SuppressWarnings("unchecked")
@@ -71,13 +101,20 @@ public class JuegoController {
             if (respuesta != null && respuesta.get("items") instanceof List<?> items && !items.isEmpty()) {
                 Map<String, Object> primerJuego = (Map<String, Object>) items.get(0);
                 Object appId = primerJuego.get("id");
-                // Portada vertical oficial (600x900) de Steam CDN
-                String urlPortada = "https://cdn.cloudflare.steamstatic.com/steam/apps/" + appId
-                        + "/library_600x900.jpg";
+                String urlPortada = "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/" + appId
+                        + "/header.jpg";
                 return Map.of("url", urlPortada);
             }
         } catch (Exception ignored) {
         }
         return Map.of("url", "");
+    }
+
+    @GetMapping("/api/exportar")
+    public ResponseEntity<List<Juego>> exportarRespaldo() {
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"ludus-tracker-backup.json\"")
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(service.listarTodosCrudo());
     }
 }

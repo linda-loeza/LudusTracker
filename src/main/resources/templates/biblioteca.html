@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ludus Tracker — Game Library</title>
+    <title>Ludus Tracker — Game Vault</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -14,10 +14,9 @@
         :root {
             --bg-main: #09090b;
             --bg-panel: #121216;
-            --bg-card: #16161b;
+            --bg-card: #15151a;
             --bg-input: #0c0c0f;
             --border-subtle: #27272a;
-            --border-red: rgba(220, 38, 38, 0.35);
             --red-primary: #dc2626;
             --red-bright: #ef4444;
             --red-dark: #7f1d1d;
@@ -33,49 +32,51 @@
 
         body {
             font-family: 'Inter', system-ui, sans-serif;
-            max-width: 1180px;
+            max-width: 1280px;
             margin: 0 auto;
-            padding: 2rem 1.25rem 4rem;
+            padding: 1.25rem 1.25rem 3rem;
             background-color: var(--bg-main);
             background-image:
-                radial-gradient(circle at 15% 0%, rgba(220, 38, 38, 0.12) 0%, transparent 40%),
-                radial-gradient(circle at 85% 10%, rgba(127, 29, 29, 0.1) 0%, transparent 35%);
+                radial-gradient(circle at 12% 0%, rgba(220, 38, 38, 0.14) 0%, transparent 38%),
+                radial-gradient(circle at 88% 8%, rgba(127, 29, 29, 0.1) 0%, transparent 32%);
             color: var(--text-main);
         }
 
         /* Header */
         header {
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
+            gap: 0.75rem;
             border-bottom: 1px solid var(--border-subtle);
-            padding-bottom: 1.25rem;
-            margin-bottom: 2rem;
+            padding-bottom: 0.9rem;
+            margin-bottom: 1.1rem;
         }
 
         .brand {
             display: flex;
             align-items: center;
-            gap: 0.75rem;
+            gap: 0.65rem;
         }
 
         .brand-icon {
-            width: 38px;
-            height: 38px;
+            width: 36px;
+            height: 36px;
             background: linear-gradient(135deg, var(--red-primary), var(--red-dark));
             border-radius: 8px;
             display: grid;
             place-items: center;
             font-family: 'Orbitron', sans-serif;
             font-weight: 800;
-            font-size: 1.1rem;
-            box-shadow: 0 0 18px var(--red-glow);
+            font-size: 1.05rem;
+            box-shadow: 0 0 16px var(--red-glow);
             border: 1px solid rgba(255, 255, 255, 0.12);
         }
 
         h1 {
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.65rem;
+            font-size: 1.45rem;
             letter-spacing: 0.06em;
             text-transform: uppercase;
             margin: 0;
@@ -85,68 +86,181 @@
         }
 
         .subtitle {
-            font-size: 0.8rem;
+            font-size: 0.72rem;
             color: var(--text-muted);
             letter-spacing: 0.08em;
             text-transform: uppercase;
         }
 
-        h2 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.95rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: #f4f4f5;
-            margin: 0 0 1rem 0;
+        .header-actions {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        /* Telemetry Dashboard compacto */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 0.65rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 820px) {
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .stat-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 0.6rem 0.85rem;
+            text-decoration: none;
+            color: inherit;
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            justify-content: space-between;
+            transition: border-color 0.2s, transform 0.15s;
         }
 
-        h2::before {
-            content: "";
-            display: inline-block;
-            width: 4px;
-            height: 16px;
-            background: var(--red-primary);
-            border-radius: 2px;
-            box-shadow: 0 0 8px var(--red-primary);
+        a.stat-card:hover {
+            border-color: var(--red-primary);
+            transform: translateY(-1px);
         }
 
-        /* Panels */
+        .stat-card-title {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+        }
+
+        .stat-card-num {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .stat-card-num.red {
+            color: var(--red-bright);
+        }
+
+        /* Spotlight Banner: Jugando ahora (#5) */
+        .spotlight-bar {
+            background: linear-gradient(90deg, rgba(220, 38, 38, 0.14), var(--bg-panel) 55%);
+            border: 1px solid rgba(220, 38, 38, 0.45);
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .spotlight-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #fca5a5;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--red-bright);
+            box-shadow: 0 0 8px var(--red-bright);
+        }
+
+        .spotlight-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            flex: 1;
+        }
+
+        .spotlight-chip {
+            background: #0c0c0f;
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 0.35rem 0.65rem;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .spotlight-chip img {
+            width: 48px;
+            height: 28px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        /* Panels y Formulario colapsable */
         .panel {
             background: var(--bg-panel);
-            padding: 1.4rem;
-            border-radius: 12px;
-            margin-bottom: 1.5rem;
+            padding: 0.95rem 1.15rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
             border: 1px solid var(--border-subtle);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+        }
+
+        details.panel summary {
+            list-style: none;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: #f4f4f5;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            user-select: none;
+        }
+
+        details.panel summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details.panel[open] summary {
+            margin-bottom: 0.95rem;
+            padding-bottom: 0.65rem;
+            border-bottom: 1px solid var(--border-subtle);
         }
 
         .filtros,
         .form-grid {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.75rem;
+            gap: 0.55rem;
             align-items: center;
         }
 
         input,
         select {
-            padding: 0.6rem 0.85rem;
-            border-radius: 8px;
+            padding: 0.48rem 0.72rem;
+            border-radius: 7px;
             border: 1px solid var(--border-subtle);
             background: var(--bg-input);
             color: var(--text-main);
-            font-size: 0.9rem;
-            transition: border-color 0.2s, box-shadow 0.2s;
+            font-size: 0.84rem;
         }
 
         input:focus,
         select:focus {
             outline: none;
             border-color: var(--red-bright);
-            box-shadow: 0 0 0 3px var(--red-glow);
+            box-shadow: 0 0 0 2px var(--red-glow);
         }
 
         input::placeholder {
@@ -161,23 +275,21 @@
             border: 1px solid rgba(255, 255, 255, 0.08);
             cursor: pointer;
             text-decoration: none;
-            padding: 0.6rem 1rem;
-            border-radius: 8px;
-            font-size: 0.85rem;
+            padding: 0.48rem 0.85rem;
+            border-radius: 7px;
+            font-size: 0.8rem;
             font-weight: 600;
-            letter-spacing: 0.02em;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.35rem;
-            transition: all 0.2s ease;
+            gap: 0.3rem;
+            transition: all 0.18s ease;
         }
 
         button:hover,
         .btn:hover {
             background: linear-gradient(135deg, var(--red-bright), var(--red-primary));
-            box-shadow: 0 0 16px var(--red-glow);
-            transform: translateY(-1px);
+            box-shadow: 0 0 14px var(--red-glow);
         }
 
         .btn-sec {
@@ -190,7 +302,12 @@
             background: #27272f;
             border-color: var(--red-primary);
             color: #ffffff;
-            box-shadow: 0 0 12px rgba(220, 38, 38, 0.18);
+        }
+
+        .btn-xs {
+            padding: 0.28rem 0.55rem;
+            font-size: 0.74rem;
+            border-radius: 5px;
         }
 
         .btn-danger {
@@ -208,185 +325,251 @@
         .check-fav {
             display: inline-flex;
             align-items: center;
-            gap: 0.45rem;
-            font-size: 0.9rem;
+            gap: 0.35rem;
+            font-size: 0.82rem;
             color: var(--text-muted);
             cursor: pointer;
-            padding: 0.4rem 0.6rem;
-            border-radius: 6px;
-            border: 1px solid transparent;
         }
 
         .check-fav input[type="checkbox"] {
             accent-color: var(--red-primary);
-            width: 16px;
-            height: 16px;
+            width: 15px;
+            height: 15px;
         }
 
         #previewPortada {
-            width: 80px;
-            height: 45px;
+            width: 72px;
+            height: 40px;
             object-fit: cover;
-            border-radius: 6px;
+            border-radius: 5px;
             border: 1px solid var(--red-primary);
-            box-shadow: 0 0 10px var(--red-glow);
             display: none;
         }
 
-        /* Grid & Game Cards */
+        /* TARJETAS HORIZONTALES COMPACTAS (Menos scroll, más juegos visibles) */
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-            gap: 1.35rem;
+            grid-template-columns: repeat(auto-fill, minmax(470px, 1fr));
+            gap: 0.85rem;
+        }
+
+        @media (max-width: 540px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         .card {
             background: var(--bg-card);
-            border-radius: 12px;
+            border-radius: 10px;
             overflow: hidden;
             display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+            flex-direction: row;
             border: 1px solid var(--border-subtle);
-            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-            position: relative;
+            min-height: 138px;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .card:hover {
-            transform: translateY(-4px);
+            transform: translateY(-2px);
             border-color: var(--red-primary);
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75), 0 0 20px rgba(220, 38, 38, 0.2);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.7), 0 0 14px rgba(220, 38, 38, 0.18);
         }
 
         .cover-wrapper {
             position: relative;
-            width: 100%;
-            height: 175px;
+            width: 185px;
+            min-width: 185px;
             background: #09090b;
             overflow: hidden;
+        }
+
+        @media (max-width: 540px) {
+            .cover-wrapper {
+                width: 130px;
+                min-width: 130px;
+            }
         }
 
         .card img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.35s ease;
+            transition: transform 0.3s ease;
         }
 
         .card:hover img {
-            transform: scale(1.04);
+            transform: scale(1.05);
         }
 
-        .cover-overlay {
+        .plat-pill {
             position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, var(--bg-card) 2%, transparent 55%);
+            bottom: 7px;
+            left: 7px;
+            background: rgba(9, 9, 11, 0.88);
+            border: 1px solid var(--border-subtle);
+            color: #e4e4e7;
+            padding: 0.15rem 0.45rem;
+            border-radius: 4px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
         }
 
         .fav-pill {
             position: absolute;
-            top: 10px;
-            right: 10px;
-            background: rgba(9, 9, 11, 0.85);
-            backdrop-filter: blur(4px);
-            border: 1px solid rgba(245, 158, 11, 0.5);
+            top: 7px;
+            left: 7px;
+            background: rgba(9, 9, 11, 0.9);
+            border: 1px solid rgba(245, 158, 11, 0.55);
             color: var(--gold);
-            padding: 0.2rem 0.55rem;
+            padding: 0.12rem 0.45rem;
             border-radius: 999px;
-            font-size: 0.75rem;
+            font-size: 0.68rem;
             font-weight: 700;
-            letter-spacing: 0.04em;
         }
 
-        .card-body {
-            padding: 0.75rem 1.15rem 1rem;
+        .card-right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 0.7rem 0.9rem;
+            min-width: 0;
+        }
+
+        .badges-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            align-items: center;
         }
 
         .badge {
-            display: inline-block;
-            padding: 0.22rem 0.6rem;
-            border-radius: 5px;
-            font-size: 0.7rem;
+            padding: 0.15rem 0.45rem;
+            border-radius: 4px;
+            font-size: 0.64rem;
             font-weight: 700;
-            letter-spacing: 0.08em;
+            letter-spacing: 0.06em;
             text-transform: uppercase;
             background: rgba(220, 38, 38, 0.14);
             color: #fca5a5;
             border: 1px solid rgba(220, 38, 38, 0.4);
         }
 
-        .card h3 {
-            margin: 0.65rem 0 0.4rem;
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: #ffffff;
+        .badge-genre {
+            background: #222228;
+            color: #a1a1aa;
+            border-color: #32323a;
         }
 
-        .card-desc {
-            color: var(--text-muted);
-            font-size: 0.86rem;
-            line-height: 1.45;
-            margin: 0 0 1rem;
-            min-height: 2.4em;
+        .badge-prio {
+            background: rgba(245, 158, 11, 0.12);
+            color: #fcd34d;
+            border-color: rgba(245, 158, 11, 0.35);
         }
 
-        .stats-bar {
+        .title-row {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            padding-top: 0.75rem;
-            border-top: 1px solid var(--border-subtle);
-            font-size: 0.85rem;
+            align-items: baseline;
+            gap: 0.5rem;
+            margin: 0.35rem 0 0.2rem;
         }
 
-        .stat-item {
-            display: flex;
-            flex-direction: column;
-            gap: 0.15rem;
-        }
-
-        .stat-label {
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: #71717a;
-        }
-
-        .stat-value {
+        .card h3 {
+            margin: 0;
+            font-size: 1rem;
             font-weight: 700;
-            color: #f4f4f5;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .stat-score {
             color: var(--red-bright);
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.95rem;
+            font-size: 0.88rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .card-desc {
+            color: var(--text-muted);
+            font-size: 0.79rem;
+            line-height: 1.35;
+            margin: 0 0 0.55rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.4rem;
+            padding-top: 0.45rem;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .hours-tag {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #e4e4e7;
         }
 
         .actions {
             display: flex;
-            gap: 0.5rem;
-            padding: 0.85rem 1.15rem;
-            background: #101014;
-            border-top: 1px solid var(--border-subtle);
+            gap: 0.35rem;
+            align-items: center;
         }
 
         .actions form {
             margin: 0;
         }
 
-        .actions button,
-        .actions .btn {
-            padding: 0.45rem 0.75rem;
-            font-size: 0.8rem;
+        /* Modal Ruleta Backlog (#2) */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(4px);
+            display: none;
+            place-items: center;
+            padding: 1rem;
+            z-index: 999;
         }
 
-        .sort-label {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
+        .modal-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--red-primary);
+            box-shadow: 0 0 35px rgba(220, 38, 38, 0.35);
+            border-radius: 14px;
+            max-width: 420px;
+            width: 100%;
+            padding: 1.4rem;
+            text-align: center;
+        }
+
+        .modal-card img {
+            width: 100%;
+            height: 165px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin: 0.85rem 0;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2.2rem 1rem;
+            background: var(--bg-panel);
+            border: 1px dashed var(--border-subtle);
+            border-radius: 10px;
             color: var(--text-muted);
-            font-weight: 600;
         }
     </style>
 </head>
@@ -400,92 +583,224 @@
                 <div class="subtitle">Personal Game Vault & Telemetry</div>
             </div>
         </div>
+        <div class="header-actions">
+            <button type="button" onclick="girarRuletaBacklog()">🎲 ¿Qué juego hoy?</button>
+            <a th:href="@{/api/exportar}" class="btn btn-sec">⬇ Respaldo JSON</a>
+        </div>
     </header>
 
-    <!-- Formulario Crear / Editar -->
-    <div class="panel">
-        <h2 th:text="${juegoForm.id != null} ? 'Modificar registro' : 'Registrar nuevo título'">Registrar nuevo título
-        </h2>
+    <!-- Dashboard de Estadísticas -->
+    <div class="stats-grid">
+        <a th:href="@{/biblioteca}" class="stat-card">
+            <span class="stat-card-title">Total</span>
+            <span class="stat-card-num" th:text="${stats.totalJuegos}">0</span>
+        </a>
+        <div class="stat-card">
+            <span class="stat-card-title">Horas</span>
+            <span class="stat-card-num red"><span th:text="${stats.totalHoras}">0</span>h</span>
+        </div>
+        <a th:href="@{/biblioteca(estado='JUGANDO')}" class="stat-card">
+            <span class="stat-card-title">Jugando</span>
+            <span class="stat-card-num" th:text="${stats.jugando}">0</span>
+        </a>
+        <a th:href="@{/biblioteca(estado='BACKLOG')}" class="stat-card">
+            <span class="stat-card-title">Backlog</span>
+            <span class="stat-card-num" th:text="${stats.backlog}">0</span>
+        </a>
+        <a th:href="@{/biblioteca(estado='COMPLETADO')}" class="stat-card">
+            <span class="stat-card-title">Terminados</span>
+            <span class="stat-card-num" th:text="${stats.completados}">0</span>
+        </a>
+        <div class="stat-card">
+            <span class="stat-card-title">Nota Media</span>
+            <span class="stat-card-num red" th:text="${stats.promedioNota}">0.0</span>
+        </div>
+    </div>
+
+    <!-- #5 Spotlight Banner: Juegos en curso ahora -->
+    <div class="spotlight-bar" th:if="${!#lists.isEmpty(enCurso)}">
+        <div class="spotlight-label">
+            <span class="pulse-dot"></span> Jugando ahora
+        </div>
+        <div class="spotlight-items">
+            <div class="spotlight-chip" th:each="activo : ${enCurso}">
+                <img th:src="${activo.portadaUrl}" alt="Portada"
+                    onerror="this.src='https://placehold.co/120x70/121216/ef4444?text=LT'" />
+                <div>
+                    <div style="font-size: 0.82rem; font-weight: 700;" th:text="${activo.titulo}">Juego</div>
+                    <div style="font-size: 0.7rem; color: #a1a1aa;"><span th:text="${activo.horasJugadas}">0</span> hrs
+                        jugadas</div>
+                </div>
+                <form th:action="@{/biblioteca/{id}/sumar-hora(id=${activo.id})}" method="post" style="margin:0;">
+                    <button type="submit" class="btn-sec btn-xs" title="Sumar 1 hora jugada">+1h</button>
+                </form>
+                <form th:action="@{/biblioteca/{id}/estado(id=${activo.id})}" method="post" style="margin:0;">
+                    <input type="hidden" name="estado" value="COMPLETADO" />
+                    <button type="submit" class="btn btn-xs" title="Marcar como completado">✓ Completar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Formulario colapsable (se abre solo si das clic o si estás editando un juego) -->
+    <details class="panel" th:open="${juegoForm.id != null}">
+        <summary>
+            <span
+                th:text="${juegoForm.id != null} ? '✎ Modificando: ' + ${juegoForm.titulo} : '＋ Registrar nuevo título en la bóveda'">＋
+                Registrar nuevo título</span>
+            <span style="font-family: Inter, sans-serif; font-size: 0.75rem; color: #a1a1aa; text-transform: none;">Clic
+                para desplegar / ocultar</span>
+        </summary>
         <form th:action="@{/biblioteca/guardar}" th:object="${juegoForm}" method="post" class="form-grid">
             <input type="hidden" th:field="*{id}" />
             <input type="text" id="inputTitulo" th:field="*{titulo}" placeholder="Título del juego *" required
-                style="min-width: 210px;" />
+                style="min-width: 190px;" />
             <button type="button" id="btnBuscarFoto" class="btn-sec" onclick="autocompletarPortada(true)">Buscar
                 portada</button>
-            <input type="text" th:field="*{descripcion}" placeholder="Sinopsis o notas" style="min-width: 220px;" />
-            <input type="url" id="inputPortada" th:field="*{portadaUrl}"
-                placeholder="URL de portada (autocompletable)" />
+
+            <select th:field="*{plataforma}" title="Plataforma">
+                <option th:each="plat : ${plataformas}" th:value="${plat}" th:text="${plat.etiqueta}"></option>
+            </select>
+
+            <input type="text" th:field="*{genero}" placeholder="Género (ej. RPG)" style="width: 145px;" />
+            <input type="text" th:field="*{descripcion}" placeholder="Sinopsis o notas" style="min-width: 190px;" />
+            <input type="url" id="inputPortada" th:field="*{portadaUrl}" placeholder="URL de portada" />
             <img id="previewPortada" alt="Vista previa" onerror="this.style.display='none'" />
-            <input type="number" th:field="*{horasJugadas}" min="0" placeholder="Horas" required style="width: 95px;" />
-            <input type="number" th:field="*{calificacion}" min="0" max="10" step="0.1" placeholder="Nota (0-10)"
-                required style="width: 115px;" />
-            <select th:field="*{estado}">
+
+            <input type="number" th:field="*{horasJugadas}" min="0" placeholder="Horas" required style="width: 80px;" />
+            <input type="number" th:field="*{calificacion}" min="0" max="10" step="0.1" placeholder="Nota" required
+                style="width: 85px;" />
+
+            <select th:field="*{estado}" title="Estado">
                 <option th:each="est : ${estados}" th:value="${est}" th:text="${est}"></option>
             </select>
-            <label class="check-fav"><input type="checkbox" th:field="*{esFavorito}" /> Favorito</label>
-            <button type="submit" th:text="${juegoForm.id != null} ? 'Actualizar' : 'Guardar título'"></button>
+
+            <select th:field="*{prioridad}" title="Prioridad en Backlog">
+                <option th:each="prio : ${prioridades}" th:value="${prio}" th:text="'Prio: ' + ${prio.etiqueta}">
+                </option>
+            </select>
+
+            <label class="check-fav"><input type="checkbox" th:field="*{esFavorito}" /> ★ Fav</label>
+            <button type="submit" th:text="${juegoForm.id != null} ? 'Actualizar' : 'Guardar'"></button>
             <a th:if="${juegoForm.id != null}" th:href="@{/biblioteca}" class="btn btn-sec">Cancelar</a>
         </form>
-        <small id="estadoFoto" style="color: #fca5a5; display: block; margin-top: 0.6rem; font-size: 0.8rem;"></small>
-    </div>
+        <small id="estadoFoto" style="color: #fca5a5; display: block; margin-top: 0.5rem; font-size: 0.78rem;"></small>
+    </details>
 
-    <!-- Barra de búsqueda, filtro y ordenamiento (Patrón Strategy) -->
-    <div class="panel filtros">
+    <!-- Barra compacta de Filtros Combinados + Patrón Strategy -->
+    <div class="panel">
         <form th:action="@{/biblioteca}" method="get" class="filtros">
-            <input type="text" name="busqueda" th:value="${busquedaActual}" placeholder="Buscar en la bóveda..." />
+            <input type="text" name="busqueda" th:value="${busquedaActual}" placeholder="Buscar título o género..."
+                style="min-width: 175px;" />
+
             <select name="estado">
                 <option value="">Todos los estados</option>
                 <option th:each="est : ${estados}" th:value="${est}" th:text="${est}"
                     th:selected="${est == estadoActual}"></option>
             </select>
-            <button type="submit">Filtrar</button>
-            <a th:href="@{/biblioteca}" class="btn btn-sec">Reset</a>
-        </form>
 
-        <div style="margin-left: auto;" class="filtros">
-            <span class="sort-label">Ordenar:</span>
-            <a th:href="@{/biblioteca(criterio='favoritos')}" class="btn btn-sec">★ Favoritos</a>
-            <a th:href="@{/biblioteca(criterio='calificacion')}" class="btn btn-sec">Calificación</a>
-            <a th:href="@{/biblioteca(criterio='tiempo')}" class="btn btn-sec">Horas</a>
-        </div>
+            <select name="plataforma">
+                <option value="">Todas las plataformas</option>
+                <option th:each="plat : ${plataformas}" th:value="${plat}" th:text="${plat.etiqueta}"
+                    th:selected="${plat == plataformaActual}"></option>
+            </select>
+
+            <input type="number" name="notaMinima" th:value="${notaMinimaActual}" min="0" max="10" step="0.5"
+                placeholder="Nota mín." style="width: 105px;" />
+
+            <select name="criterio" title="Ordenamiento (Patrón Strategy)">
+                <option value="favoritos" th:selected="${criterioActual == 'favoritos'}">Orden: ★ Favoritos</option>
+                <option value="calificacion" th:selected="${criterioActual == 'calificacion'}">Orden: Calificación
+                </option>
+                <option value="tiempo" th:selected="${criterioActual == 'tiempo'}">Orden: Horas jugadas</option>
+            </select>
+
+            <label class="check-fav">
+                <input type="checkbox" name="soloFavoritos" value="true" th:checked="${soloFavoritosActual}" /> Solo ★
+            </label>
+
+            <button type="submit">Filtrar</button>
+            <a th:href="@{/biblioteca}" class="btn btn-sec">Limpiar</a>
+        </form>
     </div>
 
-    <!-- Listado de juegos -->
-    <div class="grid">
-        <div class="card" th:each="juego : ${juegos}">
-            <div>
-                <div class="cover-wrapper">
-                    <img th:src="${juego.portadaUrl}" alt="Portada"
-                        onerror="this.src='https://placehold.co/600x300/121216/ef4444?text=LUDUS+TRACKER'" />
-                    <div class="cover-overlay"></div>
-                    <span class="fav-pill" th:if="${juego.esFavorito}">★ FAVORITO</span>
-                </div>
-                <div class="card-body">
-                    <span class="badge" th:text="${juego.estado}">ESTADO</span>
-                    <h3 th:text="${juego.titulo}">Título</h3>
+    <!-- Estado vacío -->
+    <div class="empty-state" th:if="${#lists.isEmpty(juegos)}">
+        <p style="margin: 0 0 0.7rem;">No hay títulos que coincidan con esos filtros.</p>
+        <a th:href="@{/biblioteca}" class="btn btn-sec">Ver toda la biblioteca</a>
+    </div>
+
+    <!-- Cuadrícula Compacta Horizontal -->
+    <div class="grid" th:if="${!#lists.isEmpty(juegos)}">
+        <div class="card juego-item" th:each="juego : ${juegos}" th:data-id="${juego.id}"
+            th:data-titulo="${juego.titulo}" th:data-estado="${juego.estado}" th:data-prioridad="${juego.prioridad}"
+            th:data-plataforma="${juego.plataforma != null ? juego.plataforma.etiqueta : 'PC'}"
+            th:data-portada="${juego.portadaUrl}" th:data-desc="${juego.descripcion}">
+
+            <div class="cover-wrapper">
+                <img th:src="${juego.portadaUrl}" alt="Portada"
+                    onerror="this.src='https://placehold.co/400x300/121216/ef4444?text=LUDUS'" />
+                <span class="fav-pill" th:if="${juego.esFavorito}">★ FAV</span>
+                <span class="plat-pill" th:if="${juego.plataforma != null}"
+                    th:text="${juego.plataforma.etiqueta}">PC</span>
+            </div>
+
+            <div class="card-right">
+                <div>
+                    <div class="badges-row">
+                        <span class="badge" th:text="${juego.estado}">ESTADO</span>
+                        <span class="badge badge-genre" th:if="${juego.genero != null and !juego.genero.isBlank()}"
+                            th:text="${juego.genero}">GÉNERO</span>
+                        <span class="badge badge-prio"
+                            th:if="${juego.estado.name() == 'BACKLOG' and juego.prioridad != null}"
+                            th:text="'PRIO ' + ${juego.prioridad.etiqueta}">PRIO</span>
+                    </div>
+                    <div class="title-row">
+                        <h3 th:text="${juego.titulo}" th:title="${juego.titulo}">Título</h3>
+                        <span class="stat-score"><span th:text="${juego.calificacion}">0.0</span><span
+                                style="font-size: 0.7rem; color: #71717a;">/10</span></span>
+                    </div>
                     <p class="card-desc" th:text="${juego.descripcion}">Descripción</p>
-                    <div class="stats-bar">
-                        <div class="stat-item">
-                            <span class="stat-label">Tiempo jugado</span>
-                            <span class="stat-value"><span th:text="${juego.horasJugadas}">0</span> hrs</span>
-                        </div>
-                        <div class="stat-item" style="text-align: right;">
-                            <span class="stat-label">Puntuación</span>
-                            <span class="stat-score"><span th:text="${juego.calificacion}">0.0</span><span
-                                    style="font-size: 0.75rem; color: #71717a;">/10</span></span>
-                        </div>
+                </div>
+
+                <div class="card-footer">
+                    <span class="hours-tag">⏱ <span th:text="${juego.horasJugadas}">0</span> hrs</span>
+                    <div class="actions">
+                        <form th:action="@{/biblioteca/{id}/favorito(id=${juego.id})}" method="post">
+                            <button type="submit" class="btn-sec btn-xs"
+                                th:text="${juego.esFavorito} ? 'Quitar ★' : '★'"></button>
+                        </form>
+                        <a th:href="@{/biblioteca(editarId=${juego.id})}" class="btn btn-sec btn-xs">Editar</a>
+                        <form th:action="@{/biblioteca/{id}/eliminar(id=${juego.id})}" method="post"
+                            onsubmit="return confirm('¿Eliminar este juego?');">
+                            <button type="submit" class="btn-danger btn-xs">✕</button>
+                        </form>
                     </div>
                 </div>
             </div>
-            <div class="actions">
-                <form th:action="@{/biblioteca/{id}/favorito(id=${juego.id})}" method="post">
-                    <button type="submit" class="btn-sec" th:text="${juego.esFavorito} ? 'Quitar ★' : '★ Fav'"></button>
+        </div>
+    </div>
+
+    <!-- #2 Modal Ruleta Backlog -->
+    <div id="modalRuleta" class="modal-backdrop" onclick="if(event.target === this) cerrarRuleta()">
+        <div class="modal-card">
+            <div
+                style="font-family: 'Orbitron', sans-serif; font-size: 0.78rem; color: #fca5a5; letter-spacing: 0.08em; text-transform: uppercase;">
+                🎲 Selección del Backlog
+            </div>
+            <h3 id="ruletaTitulo"
+                style="font-family: 'Orbitron', sans-serif; font-size: 1.25rem; margin: 0.5rem 0 0.2rem;">Título</h3>
+            <div id="ruletaMeta" style="font-size: 0.78rem; color: #a1a1aa;">Plataforma · Prioridad</div>
+            <img id="ruletaPortada" alt="Portada elegida" />
+            <p id="ruletaDesc" style="font-size: 0.84rem; color: #d4d4d8; margin: 0 0 1rem;"></p>
+
+            <div style="display: flex; gap: 0.6rem; justify-content: center;">
+                <form id="formEmpezarRuleta" method="post" style="margin: 0;">
+                    <input type="hidden" name="estado" value="JUGANDO" />
+                    <button type="submit">▶ Empezar a jugar</button>
                 </form>
-                <a th:href="@{/biblioteca(editarId=${juego.id})}" class="btn btn-sec">Editar</a>
-                <form th:action="@{/biblioteca/{id}/eliminar(id=${juego.id})}" method="post" style="margin-left: auto;"
-                    onsubmit="return confirm('¿Eliminar este juego de tu biblioteca?');">
-                    <button type="submit" class="btn-danger">Eliminar</button>
-                </form>
+                <button type="button" class="btn-sec" onclick="girarRuletaBacklog()">↻ Girar otra vez</button>
+                <button type="button" class="btn-sec" onclick="cerrarRuleta()">Cerrar</button>
             </div>
         </div>
     </div>
@@ -511,7 +826,7 @@
                     preview.style.display = "inline-block";
                     estadoFoto.textContent = "Portada oficial cargada.";
                 } else {
-                    estadoFoto.textContent = "No se encontró portada automática; se asignará una por defecto al guardar.";
+                    estadoFoto.textContent = "No se encontró portada automática; se usará una por defecto al guardar.";
                 }
             } catch (e) {
                 estadoFoto.textContent = "";
@@ -519,6 +834,55 @@
         }
 
         inputTitulo.addEventListener("blur", () => autocompletarPortada(false));
+
+        // Lógica de Ruleta inteligente del Backlog (#2)
+        function girarRuletaBacklog() {
+            const tarjetas = Array.from(document.querySelectorAll(".juego-item"));
+            const candidatos = tarjetas.filter(el => el.dataset.estado === "BACKLOG");
+
+            if (candidatos.length === 0) {
+                alert("No tienes juegos en estado BACKLOG visibles en pantalla para sortear.");
+                return;
+            }
+
+            // Dar más peso a los de prioridad ALTA
+            const bolsaPonderada = [];
+            candidatos.forEach(juego => {
+                const peso = juego.dataset.prioridad === "ALTA" ? 3 : (juego.dataset.prioridad === "MEDIA" ? 2 : 1);
+                for (let i = 0; i < peso; i++) bolsaPonderada.push(juego);
+            });
+
+            const modal = document.getElementById("modalRuleta");
+            const tituloEl = document.getElementById("ruletaTitulo");
+            const metaEl = document.getElementById("ruletaMeta");
+            const portadaEl = document.getElementById("ruletaPortada");
+            const descEl = document.getElementById("ruletaDesc");
+            const formEl = document.getElementById("formEmpezarRuleta");
+
+            modal.style.display = "grid";
+
+            let pasos = 0;
+            const intervalo = setInterval(() => {
+                const temp = candidatos[Math.floor(Math.random() * candidatos.length)];
+                tituloEl.textContent = temp.dataset.titulo;
+                portadaEl.src = temp.dataset.portada;
+                pasos++;
+
+                if (pasos >= 10) {
+                    clearInterval(intervalo);
+                    const ganador = bolsaPonderada[Math.floor(Math.random() * bolsaPonderada.length)];
+                    tituloEl.textContent = ganador.dataset.titulo;
+                    metaEl.textContent = ganador.dataset.plataforma + " · Prioridad " + ganador.dataset.prioridad;
+                    portadaEl.src = ganador.dataset.portada;
+                    descEl.textContent = ganador.dataset.desc || "Listo para empezar tu próxima partida.";
+                    formEl.action = "/biblioteca/" + ganador.dataset.id + "/estado";
+                }
+            }, 65);
+        }
+
+        function cerrarRuleta() {
+            document.getElementById("modalRuleta").style.display = "none";
+        }
     </script>
 </body>
 

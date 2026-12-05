@@ -6,7 +6,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class JuegoService {
@@ -17,47 +19,87 @@ public class JuegoService {
         this.repository = repository;
     }
 
-    public List<Juego> obtenerBiblioteca(String criterio, String busqueda, EstadoJuego estado) {
-        List<Juego> juegos;
+    public List<Juego> obtenerBiblioteca(
+            String criterio,
+            String busqueda,
+            EstadoJuego estado,
+            Plataforma plataforma,
+            Double notaMinima,
+            Boolean soloFavoritos) {
 
-        if (busqueda != null && !busqueda.isBlank()) {
-            juegos = repository.findByTituloContainingIgnoreCase(busqueda.trim());
-        } else if (estado != null) {
-            juegos = repository.findByEstado(estado);
-        } else {
-            juegos = repository.findAll();
-        }
+        List<Juego> juegos = repository.findAll().stream()
+                .filter(j -> busqueda == null || busqueda.isBlank()
+                        || j.getTitulo().toLowerCase().contains(busqueda.trim().toLowerCase())
+                        || (j.getGenero() != null
+                                && j.getGenero().toLowerCase().contains(busqueda.trim().toLowerCase())))
+                .filter(j -> estado == null || j.getEstado() == estado)
+                .filter(j -> plataforma == null || j.getPlataforma() == plataforma)
+                .filter(j -> notaMinima == null || j.getCalificacion() >= notaMinima)
+                .filter(j -> soloFavoritos == null || !soloFavoritos || j.isEsFavorito())
+                .toList();
 
-        IOrderingStrategy strategy = resolverEstrategia(criterio);
-        return (strategy != null) ? strategy.ordenar(juegos) : juegos;
+        IOrderingStrategy estrategia = resolverEstrategia(criterio);
+        return estrategia.ordenar(juegos);
     }
 
-    private IOrderingStrategy resolverEstrategia(String criterio) {
-        if ("favoritos".equalsIgnoreCase(criterio)) {
-            return new OrdenPorFavoritos();
-        } else if ("tiempo".equalsIgnoreCase(criterio)) {
-            return new OrdenPorTiempo();
-        } else if ("calificacion".equalsIgnoreCase(criterio)) {
-            return new OrdenPorCalificacion();
-        }
-        return null;
+    public Map<String, Object> obtenerEstadisticas() {
+        List<Juego> todos = repository.findAll();
+        long totalJuegos = todos.size();
+        int totalHoras = todos.stream().mapToInt(Juego::getHorasJugadas).sum();
+        long jugando = todos.stream().filter(j -> j.getEstado() == EstadoJuego.JUGANDO).count();
+        long backlog = todos.stream().filter(j -> j.getEstado() == EstadoJuego.BACKLOG).count();
+        long completados = todos.stream().filter(j -> j.getEstado() == EstadoJuego.COMPLETADO).count();
+        long abandonados = todos.stream().filter(j -> j.getEstado() == EstadoJuego.ABANDONADO).count();
+
+        double promedioNota = todos.stream()
+                .filter(j -> j.getCalificacion() > 0)
+                .mapToDouble(Juego::getCalificacion)
+                .average()
+                .orElse(0.0);
+
+        return Map.of(
+                "totalJuegos", totalJuegos,
+                "totalHoras", totalHoras,
+                "jugando", jugando,
+                "backlog", backlog,
+                "completados", completados,
+                "abandonados", abandonados,
+                "promedioNota", String.format("%.1f", promedioNota));
+    }
+
+    public List<Juego> listarTodosCrudo() {
+        return repository.findAll();
     }
 
     public Juego obtenerPorId(Long id) {
         return repository.findById(id)
-                .orElseThrow(
-                        () -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Juego no encontrado con ID: " + id));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Juego no encontrado"));
     }
 
     public Juego guardar(Juego juego) {
-        validarJuego(juego);
-        if (juego.getEstado() == null) {
+        if (juego.getTitulo() == null || juego.getTitulo().isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El título es obligatorio");
+        }
+        if (juego.getHorasJugadas() < 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Las horas no pueden ser negativas");
+        }
+        if (juego.getCalificacion() < 0 || juego.getCalificacion() > 10) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La calificación debe estar entre 0 y 10");
+        }
+
+        if (juego.getEstado() == null)
             juego.setEstado(EstadoJuego.BACKLOG);
-        }
+        if (juego.getPlataforma() == null)
+            juego.setPlataforma(Plataforma.PC);
+        if (juego.getPrioridad() == null)
+            juego.setPrioridad(Prioridad.MEDIA);
+        juego.setFechaActualizacion(LocalDate.now());
+
         if (juego.getPortadaUrl() == null || juego.getPortadaUrl().isBlank()) {
-            juego.setPortadaUrl(
-                    "https://placehold.co/600x300/121216/ef4444?text=" + juego.getTitulo().replace(" ", "+"));
+            String tituloLimpio = juego.getTitulo().trim().replace(" ", "+");
+            juego.setPortadaUrl("https://placehold.co/600x300/121216/ef4444?text=" + tituloLimpio);
         }
+
         return repository.save(juego);
     }
 
@@ -69,20 +111,32 @@ public class JuegoService {
 
     public void eliminar(Long id) {
         if (!repository.existsById(id)) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe el juego con ID: " + id);
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe el juego a eliminar");
         }
         repository.deleteById(id);
     }
 
-    private void validarJuego(Juego juego) {
-        if (juego == null || juego.getTitulo() == null || juego.getTitulo().isBlank()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El título del juego es obligatorio");
+    private IOrderingStrategy resolverEstrategia(String criterio) {
+        if ("calificacion".equalsIgnoreCase(criterio)) {
+            return new OrdenPorCalificacion();
         }
-        if (juego.getHorasJugadas() < 0) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Las horas jugadas no pueden ser negativas");
+        if ("tiempo".equalsIgnoreCase(criterio)) {
+            return new OrdenPorTiempo();
         }
-        if (juego.getCalificacion() < 0 || juego.getCalificacion() > 10) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La calificación debe estar entre 0 y 10");
-        }
+        return new OrdenPorFavoritos();
+    }
+
+    public void sumarHora(Long id) {
+        Juego juego = obtenerPorId(id);
+        juego.setHorasJugadas(juego.getHorasJugadas() + 1);
+        juego.setFechaActualizacion(LocalDate.now());
+        repository.save(juego);
+    }
+
+    public void cambiarEstado(Long id, EstadoJuego nuevoEstado) {
+        Juego juego = obtenerPorId(id);
+        juego.setEstado(nuevoEstado);
+        juego.setFechaActualizacion(LocalDate.now());
+        repository.save(juego);
     }
 }
