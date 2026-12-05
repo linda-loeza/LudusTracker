@@ -25,6 +25,8 @@ public class Juego {
 
     private boolean esFavorito;
 
+    private Boolean platinado = false;
+
     @Enumerated(EnumType.STRING)
     private EstadoJuego estado = EstadoJuego.BACKLOG;
 
@@ -41,7 +43,6 @@ public class Juego {
     public Juego() {
     }
 
-    // Getters y Setters
     public Long getId() {
         return id;
     }
@@ -136,5 +137,13 @@ public class Juego {
 
     public void setFechaActualizacion(LocalDate fechaActualizacion) {
         this.fechaActualizacion = fechaActualizacion;
+    }
+
+    public boolean isPlatinado() {
+        return Boolean.TRUE.equals(platinado);
+    }
+
+    public void setPlatinado(Boolean platinado) {
+        this.platinado = (platinado != null) ? platinado : false;
     }
 }

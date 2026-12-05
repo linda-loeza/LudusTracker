@@ -31,11 +31,18 @@ public class JuegoController {
             @RequestParam(name = "plataforma", required = false) Plataforma plataforma,
             @RequestParam(name = "notaMinima", required = false) Double notaMinima,
             @RequestParam(name = "soloFavoritos", required = false) Boolean soloFavoritos,
+            @RequestParam(name = "soloPlatinados", required = false) Boolean soloPlatinados, // <--- 1. LO RECIBES AQUÍ
             @RequestParam(name = "editarId", required = false) Long editarId,
             Model model) {
 
         model.addAttribute("juegos", service.obtenerBiblioteca(
-                criterio, busqueda, estado, plataforma, notaMinima, soloFavoritos));
+                criterio, busqueda, estado, plataforma, notaMinima, soloFavoritos, soloPlatinados)); // <--- 2. LO PASAS
+                                                                                                     // AL SERVICIO AQUÍ
+
+        model.addAttribute("enCurso", service.obtenerBiblioteca(
+                "favoritos", null, EstadoJuego.JUGANDO, null, null, null, null)); // <--- Aquí agrega un null al final
+                                                                                  // porque ahora recibe 7 datos
+
         model.addAttribute("stats", service.obtenerEstadisticas());
 
         // Conservar filtros activos en la interfaz
@@ -45,6 +52,8 @@ public class JuegoController {
         model.addAttribute("plataformaActual", plataforma);
         model.addAttribute("notaMinimaActual", notaMinima);
         model.addAttribute("soloFavoritosActual", Boolean.TRUE.equals(soloFavoritos));
+        model.addAttribute("soloPlatinadosActual", Boolean.TRUE.equals(soloPlatinados)); // <--- 3. LO MANDAS AL HTML
+                                                                                         // AQUÍ
 
         // Catálogos para los <select>
         model.addAttribute("estados", EstadoJuego.values());
@@ -52,9 +61,7 @@ public class JuegoController {
         model.addAttribute("prioridades", Prioridad.values());
 
         model.addAttribute("juegoForm", (editarId != null) ? service.obtenerPorId(editarId) : new Juego());
-        // Dentro de obtenerLista(...), junto a los demás model.addAttribute:
-        model.addAttribute("enCurso", service.obtenerBiblioteca(
-                "favoritos", null, EstadoJuego.JUGANDO, null, null, null));
+
         return "biblioteca";
     }
 
@@ -73,6 +80,12 @@ public class JuegoController {
     @PostMapping("/biblioteca/{id}/eliminar")
     public String eliminarJuego(@PathVariable Long id) {
         service.eliminar(id);
+        return "redirect:/biblioteca";
+    }
+
+    @PostMapping("/biblioteca/{id}/platino")
+    public String alternarPlatino(@PathVariable Long id) {
+        service.alternarPlatino(id);
         return "redirect:/biblioteca";
     }
 

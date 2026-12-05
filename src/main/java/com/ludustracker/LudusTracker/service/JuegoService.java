@@ -25,7 +25,8 @@ public class JuegoService {
             EstadoJuego estado,
             Plataforma plataforma,
             Double notaMinima,
-            Boolean soloFavoritos) {
+            Boolean soloFavoritos,
+            Boolean soloPlatinados) {
 
         List<Juego> juegos = repository.findAll().stream()
                 .filter(j -> busqueda == null || busqueda.isBlank()
@@ -36,6 +37,7 @@ public class JuegoService {
                 .filter(j -> plataforma == null || j.getPlataforma() == plataforma)
                 .filter(j -> notaMinima == null || j.getCalificacion() >= notaMinima)
                 .filter(j -> soloFavoritos == null || !soloFavoritos || j.isEsFavorito())
+                .filter(j -> soloPlatinados == null || !soloPlatinados || j.isPlatinado())
                 .toList();
 
         IOrderingStrategy estrategia = resolverEstrategia(criterio);
@@ -49,7 +51,7 @@ public class JuegoService {
         long jugando = todos.stream().filter(j -> j.getEstado() == EstadoJuego.JUGANDO).count();
         long backlog = todos.stream().filter(j -> j.getEstado() == EstadoJuego.BACKLOG).count();
         long completados = todos.stream().filter(j -> j.getEstado() == EstadoJuego.COMPLETADO).count();
-        long abandonados = todos.stream().filter(j -> j.getEstado() == EstadoJuego.ABANDONADO).count();
+        long platinos = todos.stream().filter(Juego::isPlatinado).count();
 
         double promedioNota = todos.stream()
                 .filter(j -> j.getCalificacion() > 0)
@@ -63,7 +65,7 @@ public class JuegoService {
                 "jugando", jugando,
                 "backlog", backlog,
                 "completados", completados,
-                "abandonados", abandonados,
+                "platinos", platinos,
                 "promedioNota", String.format("%.1f", promedioNota));
     }
 
@@ -93,6 +95,9 @@ public class JuegoService {
             juego.setPlataforma(Plataforma.PC);
         if (juego.getPrioridad() == null)
             juego.setPrioridad(Prioridad.MEDIA);
+        if (juego.isPlatinado() && juego.getEstado() != EstadoJuego.COMPLETADO) {
+            juego.setEstado(EstadoJuego.COMPLETADO);
+        }
         juego.setFechaActualizacion(LocalDate.now());
 
         if (juego.getPortadaUrl() == null || juego.getPortadaUrl().isBlank()) {
@@ -106,6 +111,30 @@ public class JuegoService {
     public void alternarFavorito(Long id) {
         Juego juego = obtenerPorId(id);
         juego.setEsFavorito(!juego.isEsFavorito());
+        repository.save(juego);
+    }
+
+    public void alternarPlatino(Long id) {
+        Juego juego = obtenerPorId(id);
+        juego.setPlatinado(!juego.isPlatinado());
+        if (juego.isPlatinado() && juego.getEstado() != EstadoJuego.COMPLETADO) {
+            juego.setEstado(EstadoJuego.COMPLETADO);
+        }
+        juego.setFechaActualizacion(LocalDate.now());
+        repository.save(juego);
+    }
+
+    public void sumarHora(Long id) {
+        Juego juego = obtenerPorId(id);
+        juego.setHorasJugadas(juego.getHorasJugadas() + 1);
+        juego.setFechaActualizacion(LocalDate.now());
+        repository.save(juego);
+    }
+
+    public void cambiarEstado(Long id, EstadoJuego nuevoEstado) {
+        Juego juego = obtenerPorId(id);
+        juego.setEstado(nuevoEstado);
+        juego.setFechaActualizacion(LocalDate.now());
         repository.save(juego);
     }
 
@@ -124,19 +153,5 @@ public class JuegoService {
             return new OrdenPorTiempo();
         }
         return new OrdenPorFavoritos();
-    }
-
-    public void sumarHora(Long id) {
-        Juego juego = obtenerPorId(id);
-        juego.setHorasJugadas(juego.getHorasJugadas() + 1);
-        juego.setFechaActualizacion(LocalDate.now());
-        repository.save(juego);
-    }
-
-    public void cambiarEstado(Long id, EstadoJuego nuevoEstado) {
-        Juego juego = obtenerPorId(id);
-        juego.setEstado(nuevoEstado);
-        juego.setFechaActualizacion(LocalDate.now());
-        repository.save(juego);
     }
 }

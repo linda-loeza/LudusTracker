@@ -4,26 +4,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ludus Tracker — Game Vault</title>
+    <title>LUDUS TRACKER — Game Archive</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600;700;800&display=swap"
         rel="stylesheet">
     <style>
         :root {
-            --bg-main: #09090b;
-            --bg-panel: #121216;
-            --bg-card: #15151a;
-            --bg-input: #0c0c0f;
-            --border-subtle: #27272a;
-            --red-primary: #dc2626;
+            --bg-void: #070708;
+            --bg-surface: #0d0d10;
+            --bg-card: #111115;
+            --bg-input: #08080a;
+            --border-line: #27272d;
+            --border-strong: #3f3f46;
+            --red-ink: #dc2626;
             --red-bright: #ef4444;
-            --red-dark: #7f1d1d;
-            --red-glow: rgba(220, 38, 38, 0.25);
-            --text-main: #fafafa;
-            --text-muted: #a1a1aa;
-            --gold: #f59e0b;
+            --red-tint: rgba(220, 38, 38, 0.14);
+            --ochre-ink: #eab308;
+            --paper-bg: #ebe6d8;
+            --paper-ink: #18181b;
+            --text-main: #f4f4f5;
+            --text-muted: #9ca3af;
+            --platinum: #7dd3fc;
         }
 
         * {
@@ -31,116 +34,111 @@
         }
 
         body {
-            font-family: 'Inter', system-ui, sans-serif;
-            max-width: 1280px;
+            font-family: 'JetBrains Mono', monospace;
+            max-width: 1260px;
             margin: 0 auto;
-            padding: 1.25rem 1.25rem 3rem;
-            background-color: var(--bg-main);
-            background-image:
-                radial-gradient(circle at 12% 0%, rgba(220, 38, 38, 0.14) 0%, transparent 38%),
-                radial-gradient(circle at 88% 8%, rgba(127, 29, 29, 0.1) 0%, transparent 32%);
+            padding: 1.4rem 1.25rem 3.5rem;
+            background-color: var(--bg-void);
             color: var(--text-main);
+            line-height: 1.45;
         }
 
-        /* Header */
+        /* Header estilo índice de archivo crudo */
         header {
             display: flex;
             flex-wrap: wrap;
-            align-items: center;
+            align-items: flex-end;
             justify-content: space-between;
-            gap: 0.75rem;
-            border-bottom: 1px solid var(--border-subtle);
-            padding-bottom: 0.9rem;
-            margin-bottom: 1.1rem;
+            gap: 1rem;
+            border-bottom: 1px solid var(--border-strong);
+            padding-bottom: 1rem;
+            margin-bottom: 1.25rem;
         }
 
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 0.65rem;
-        }
-
-        .brand-icon {
-            width: 36px;
-            height: 36px;
-            background: linear-gradient(135deg, var(--red-primary), var(--red-dark));
-            border-radius: 8px;
-            display: grid;
-            place-items: center;
-            font-family: 'Orbitron', sans-serif;
-            font-weight: 800;
-            font-size: 1.05rem;
-            box-shadow: 0 0 16px var(--red-glow);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+        .archive-kicker {
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.74rem;
+            color: var(--red-bright);
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
         }
 
         h1 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.45rem;
-            letter-spacing: 0.06em;
+            font-family: 'Courier Prime', monospace;
+            font-size: 1.85rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
             margin: 0;
-            background: linear-gradient(90deg, #ffffff, #fca5a5);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: #ffffff;
+        }
+
+        h1 span {
+            color: var(--red-ink);
         }
 
         .subtitle {
             font-size: 0.72rem;
             color: var(--text-muted);
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-top: 0.2rem;
         }
 
         .header-actions {
             display: flex;
-            gap: 0.6rem;
+            gap: 0.5rem;
             flex-wrap: wrap;
         }
 
-        /* Telemetry Dashboard compacto */
+        /* Barra de Telemetría tipo Índice */
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 0.65rem;
-            margin-bottom: 1rem;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 1.15rem;
         }
 
-        @media (max-width: 820px) {
+        @media (max-width: 980px) {
             .stats-grid {
-                grid-template-columns: repeat(3, 1fr);
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 540px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
         }
 
         .stat-card {
-            background: var(--bg-panel);
-            border: 1px solid var(--border-subtle);
-            border-radius: 8px;
-            padding: 0.6rem 0.85rem;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-line);
+            padding: 0.55rem 0.75rem;
             text-decoration: none;
             color: inherit;
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            transition: border-color 0.2s, transform 0.15s;
+            flex-direction: column;
+            gap: 0.2rem;
+            transition: border-color 0.15s ease, background 0.15s ease;
         }
 
         a.stat-card:hover {
-            border-color: var(--red-primary);
-            transform: translateY(-1px);
+            border-color: var(--red-ink);
+            background: #15151a;
         }
 
         .stat-card-title {
-            font-size: 0.68rem;
+            font-size: 0.63rem;
             text-transform: uppercase;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.08em;
             color: var(--text-muted);
         }
 
         .stat-card-num {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.15rem;
-            font-weight: 800;
+            font-family: 'Courier Prime', monospace;
+            font-size: 1.25rem;
+            font-weight: 700;
             color: #ffffff;
         }
 
@@ -148,13 +146,21 @@
             color: var(--red-bright);
         }
 
-        /* Spotlight Banner: Jugando ahora (#5) */
+        .stat-card-num.ochre {
+            color: var(--ochre-ink);
+        }
+
+        .stat-card-num.plat {
+            color: var(--platinum);
+        }
+
+        /* Spotlight Banner: En curso ahora */
         .spotlight-bar {
-            background: linear-gradient(90deg, rgba(220, 38, 38, 0.14), var(--bg-panel) 55%);
-            border: 1px solid rgba(220, 38, 38, 0.45);
-            border-radius: 10px;
+            background: var(--bg-surface);
+            border: 1px solid var(--red-ink);
+            border-left: 4px solid var(--red-ink);
             padding: 0.75rem 1rem;
-            margin-bottom: 1rem;
+            margin-bottom: 1.1rem;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
@@ -162,36 +168,33 @@
         }
 
         .spotlight-label {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.72rem;
-            font-weight: 800;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.08em;
-            color: #fca5a5;
+            color: var(--red-bright);
             display: flex;
             align-items: center;
-            gap: 0.4rem;
+            gap: 0.45rem;
         }
 
         .pulse-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
+            width: 7px;
+            height: 7px;
             background: var(--red-bright);
-            box-shadow: 0 0 8px var(--red-bright);
         }
 
         .spotlight-items {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.65rem;
+            gap: 0.6rem;
             flex: 1;
         }
 
         .spotlight-chip {
-            background: #0c0c0f;
-            border: 1px solid var(--border-subtle);
-            border-radius: 8px;
+            background: var(--bg-void);
+            border: 1px solid var(--border-line);
             padding: 0.35rem 0.65rem;
             display: flex;
             align-items: center;
@@ -202,23 +205,23 @@
             width: 48px;
             height: 28px;
             object-fit: cover;
-            border-radius: 4px;
+            border: 1px solid var(--border-line);
         }
 
-        /* Panels y Formulario colapsable */
+        /* Panels & Collapsible Form */
         .panel {
-            background: var(--bg-panel);
-            padding: 0.95rem 1.15rem;
-            border-radius: 10px;
-            margin-bottom: 1rem;
-            border: 1px solid var(--border-subtle);
+            background: var(--bg-surface);
+            padding: 0.9rem 1.05rem;
+            margin-bottom: 1.1rem;
+            border: 1px solid var(--border-line);
         }
 
         details.panel summary {
             list-style: none;
             cursor: pointer;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.82rem;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.86rem;
+            font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.07em;
             color: #f4f4f5;
@@ -233,123 +236,121 @@
         }
 
         details.panel[open] summary {
-            margin-bottom: 0.95rem;
-            padding-bottom: 0.65rem;
-            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: 0.9rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 1px dashed var(--border-line);
         }
 
         .filtros,
         .form-grid {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.55rem;
+            gap: 0.5rem;
             align-items: center;
         }
 
         input,
         select {
-            padding: 0.48rem 0.72rem;
-            border-radius: 7px;
-            border: 1px solid var(--border-subtle);
+            padding: 0.46rem 0.68rem;
+            border: 1px solid var(--border-line);
             background: var(--bg-input);
             color: var(--text-main);
-            font-size: 0.84rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
         }
 
         input:focus,
         select:focus {
             outline: none;
-            border-color: var(--red-bright);
-            box-shadow: 0 0 0 2px var(--red-glow);
+            border-color: var(--red-ink);
         }
 
         input::placeholder {
             color: #52525b;
         }
 
-        /* Buttons */
+        /* Buttons planos tipo terminal */
         button,
         .btn {
-            background: linear-gradient(135deg, var(--red-primary), #b91c1c);
+            background: var(--red-ink);
             color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--red-ink);
             cursor: pointer;
             text-decoration: none;
-            padding: 0.48rem 0.85rem;
-            border-radius: 7px;
-            font-size: 0.8rem;
-            font-weight: 600;
+            padding: 0.46rem 0.8rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.3rem;
-            transition: all 0.18s ease;
+            gap: 0.35rem;
+            transition: background 0.15s ease, color 0.15s ease;
         }
 
         button:hover,
         .btn:hover {
-            background: linear-gradient(135deg, var(--red-bright), var(--red-primary));
-            box-shadow: 0 0 14px var(--red-glow);
+            background: var(--red-bright);
+            border-color: var(--red-bright);
         }
 
         .btn-sec {
-            background: #1f1f24;
+            background: transparent;
             color: #e4e4e7;
-            border: 1px solid var(--border-subtle);
+            border: 1px solid var(--border-strong);
         }
 
         .btn-sec:hover {
-            background: #27272f;
-            border-color: var(--red-primary);
+            background: #1c1c22;
+            border-color: var(--red-ink);
             color: #ffffff;
         }
 
         .btn-xs {
-            padding: 0.28rem 0.55rem;
-            font-size: 0.74rem;
-            border-radius: 5px;
+            padding: 0.24rem 0.48rem;
+            font-size: 0.68rem;
         }
 
         .btn-danger {
             background: transparent;
             color: #f87171;
-            border: 1px solid rgba(239, 68, 68, 0.35);
+            border: 1px solid rgba(239, 68, 68, 0.4);
         }
 
         .btn-danger:hover {
-            background: var(--red-primary);
+            background: var(--red-ink);
             color: #ffffff;
-            border-color: var(--red-primary);
         }
 
         .check-fav {
             display: inline-flex;
             align-items: center;
             gap: 0.35rem;
-            font-size: 0.82rem;
+            font-size: 0.76rem;
             color: var(--text-muted);
             cursor: pointer;
         }
 
         .check-fav input[type="checkbox"] {
-            accent-color: var(--red-primary);
-            width: 15px;
-            height: 15px;
+            accent-color: var(--red-ink);
+            width: 14px;
+            height: 14px;
         }
 
         #previewPortada {
             width: 72px;
             height: 40px;
             object-fit: cover;
-            border-radius: 5px;
-            border: 1px solid var(--red-primary);
+            border: 1px solid var(--red-ink);
             display: none;
         }
 
-        /* TARJETAS HORIZONTALES COMPACTAS (Menos scroll, más juegos visibles) */
+        /* TARJETAS HORIZONTALES COMPACTAS ESTILO ENTRADA DE ARCHIVO */
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(470px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(475px, 1fr));
             gap: 0.85rem;
         }
 
@@ -361,27 +362,32 @@
 
         .card {
             background: var(--bg-card);
-            border-radius: 10px;
             overflow: hidden;
             display: flex;
             flex-direction: row;
-            border: 1px solid var(--border-subtle);
-            min-height: 138px;
-            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            border: 1px solid var(--border-line);
+            border-left: 3px solid var(--red-ink);
+            min-height: 140px;
+            transition: border-color 0.15s ease, transform 0.15s ease;
         }
 
         .card:hover {
+            border-color: var(--red-bright);
             transform: translateY(-2px);
-            border-color: var(--red-primary);
-            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.7), 0 0 14px rgba(220, 38, 38, 0.18);
+        }
+
+        .card.is-platinum {
+            border-color: rgba(125, 211, 252, 0.55);
+            border-left: 3px solid var(--platinum);
         }
 
         .cover-wrapper {
             position: relative;
             width: 185px;
             min-width: 185px;
-            background: #09090b;
+            background: #070708;
             overflow: hidden;
+            border-right: 1px solid var(--border-line);
         }
 
         @media (max-width: 540px) {
@@ -395,38 +401,36 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            filter: contrast(1.06) saturate(0.95);
             transition: transform 0.3s ease;
         }
 
         .card:hover img {
-            transform: scale(1.05);
+            transform: scale(1.04);
         }
 
         .plat-pill {
             position: absolute;
-            bottom: 7px;
-            left: 7px;
-            background: rgba(9, 9, 11, 0.88);
-            border: 1px solid var(--border-subtle);
+            bottom: 6px;
+            left: 6px;
+            background: rgba(7, 7, 8, 0.92);
+            border: 1px solid var(--border-line);
             color: #e4e4e7;
-            padding: 0.15rem 0.45rem;
-            border-radius: 4px;
-            font-size: 0.65rem;
+            padding: 0.12rem 0.4rem;
+            font-size: 0.62rem;
             font-weight: 700;
             text-transform: uppercase;
         }
 
         .fav-pill {
             position: absolute;
-            top: 7px;
-            left: 7px;
-            background: rgba(9, 9, 11, 0.9);
-            border: 1px solid rgba(245, 158, 11, 0.55);
-            color: var(--gold);
-            padding: 0.12rem 0.45rem;
-            border-radius: 999px;
-            font-size: 0.68rem;
-            font-weight: 700;
+            top: 6px;
+            left: 6px;
+            background: var(--ochre-ink);
+            color: #070708;
+            padding: 0.1rem 0.42rem;
+            font-size: 0.62rem;
+            font-weight: 800;
         }
 
         .card-right {
@@ -434,39 +438,58 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            padding: 0.7rem 0.9rem;
+            padding: 0.68rem 0.9rem;
             min-width: 0;
         }
 
         .badges-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.35rem;
+            gap: 0.32rem;
             align-items: center;
         }
 
+        .record-stamp {
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.66rem;
+            color: #71717a;
+            margin-left: auto;
+            letter-spacing: 0.04em;
+        }
+
         .badge {
-            padding: 0.15rem 0.45rem;
-            border-radius: 4px;
-            font-size: 0.64rem;
+            padding: 0.12rem 0.42rem;
+            font-size: 0.62rem;
             font-weight: 700;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.04em;
             text-transform: uppercase;
-            background: rgba(220, 38, 38, 0.14);
+            background: var(--red-tint);
             color: #fca5a5;
-            border: 1px solid rgba(220, 38, 38, 0.4);
+            border: 1px solid rgba(220, 38, 38, 0.45);
+        }
+
+        .badge-backlog {
+            background: rgba(234, 179, 8, 0.12);
+            color: #fde047;
+            border-color: rgba(234, 179, 8, 0.4);
+        }
+
+        .badge-platino {
+            background: rgba(56, 189, 248, 0.12);
+            color: var(--platinum);
+            border-color: rgba(56, 189, 248, 0.45);
         }
 
         .badge-genre {
-            background: #222228;
+            background: #18181d;
             color: #a1a1aa;
-            border-color: #32323a;
+            border-color: #2e2e36;
         }
 
         .badge-prio {
-            background: rgba(245, 158, 11, 0.12);
-            color: #fcd34d;
-            border-color: rgba(245, 158, 11, 0.35);
+            background: #231d0e;
+            color: #facc15;
+            border-color: rgba(234, 179, 8, 0.35);
         }
 
         .title-row {
@@ -478,9 +501,11 @@
         }
 
         .card h3 {
+            font-family: 'Courier Prime', monospace;
             margin: 0;
-            font-size: 1rem;
+            font-size: 1.05rem;
             font-weight: 700;
+            text-transform: uppercase;
             color: #ffffff;
             white-space: nowrap;
             overflow: hidden;
@@ -489,17 +514,17 @@
 
         .stat-score {
             color: var(--red-bright);
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.88rem;
-            font-weight: 800;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.95rem;
+            font-weight: 700;
             white-space: nowrap;
         }
 
         .card-desc {
             color: var(--text-muted);
-            font-size: 0.79rem;
-            line-height: 1.35;
-            margin: 0 0 0.55rem;
+            font-size: 0.75rem;
+            line-height: 1.38;
+            margin: 0 0 0.5rem;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
@@ -512,18 +537,18 @@
             justify-content: space-between;
             gap: 0.4rem;
             padding-top: 0.45rem;
-            border-top: 1px solid var(--border-subtle);
+            border-top: 1px dashed var(--border-line);
         }
 
         .hours-tag {
-            font-size: 0.78rem;
+            font-size: 0.72rem;
             font-weight: 700;
-            color: #e4e4e7;
+            color: #d4d4d8;
         }
 
         .actions {
             display: flex;
-            gap: 0.35rem;
+            gap: 0.28rem;
             align-items: center;
         }
 
@@ -531,12 +556,11 @@
             margin: 0;
         }
 
-        /* Modal Ruleta Backlog (#2) */
+        /* Modales */
         .modal-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(4px);
+            background: rgba(0, 0, 0, 0.86);
             display: none;
             place-items: center;
             padding: 1rem;
@@ -544,11 +568,10 @@
         }
 
         .modal-card {
-            background: var(--bg-panel);
-            border: 1px solid var(--red-primary);
-            box-shadow: 0 0 35px rgba(220, 38, 38, 0.35);
-            border-radius: 14px;
-            max-width: 420px;
+            background: var(--bg-surface);
+            border: 1px solid var(--red-ink);
+            border-top: 4px solid var(--red-ink);
+            max-width: 440px;
             width: 100%;
             padding: 1.4rem;
             text-align: center;
@@ -558,17 +581,66 @@
             width: 100%;
             height: 165px;
             object-fit: cover;
-            border-radius: 8px;
             margin: 0.85rem 0;
-            border: 1px solid var(--border-subtle);
+            border: 1px solid var(--border-line);
+        }
+
+        /* Hoja tipo documento escaneado (inspirado en las notas de clancy.html) */
+        .scanned-note {
+            background: var(--paper-bg);
+            color: var(--paper-ink);
+            font-family: 'Courier Prime', monospace;
+            max-width: 500px;
+            width: 100%;
+            padding: 1.8rem 1.9rem;
+            border: 1px solid #78716c;
+            box-shadow: 0 22px 55px rgba(0, 0, 0, 0.92), inset 0 0 42px rgba(120, 113, 108, 0.24);
+            position: relative;
+            text-align: left;
+        }
+
+        .note-stamp {
+            position: absolute;
+            top: 16px;
+            right: 18px;
+            border: 2px solid #b91c1c;
+            color: #b91c1c;
+            font-weight: 700;
+            font-size: 0.66rem;
+            padding: 0.18rem 0.45rem;
+            letter-spacing: 0.08em;
+            transform: rotate(3deg);
+            text-transform: uppercase;
+        }
+
+        .scanned-note h3 {
+            font-size: 0.92rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            border-bottom: 1px solid #a8a29e;
+            padding-bottom: 0.45rem;
+            margin: 0 0 0.9rem;
+        }
+
+        .scanned-note p {
+            font-size: 0.86rem;
+            line-height: 1.58;
+            margin: 0 0 0.85rem;
+        }
+
+        .note-footer {
+            font-weight: 700;
+            margin-top: 1.1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
         .empty-state {
             text-align: center;
             padding: 2.2rem 1rem;
-            background: var(--bg-panel);
-            border: 1px dashed var(--border-subtle);
-            border-radius: 10px;
+            background: var(--bg-surface);
+            border: 1px dashed var(--border-line);
             color: var(--text-muted);
         }
     </style>
@@ -576,60 +648,63 @@
 
 <body>
     <header>
-        <div class="brand">
-            <div class="brand-icon">LT</div>
-            <div>
-                <h1>Ludus Tracker</h1>
-                <div class="subtitle">Personal Game Vault & Telemetry</div>
-            </div>
+        <div>
+            <div class="archive-kicker">026 12MOON // VAULT_INDEX_01</div>
+            <h1>LUDUS <span>TRACKER</span></h1>
+            <div class="subtitle">PERSONAL VIDEO GAME LIBRARY & TELEMETRY LOG</div>
         </div>
         <div class="header-actions">
-            <button type="button" onclick="girarRuletaBacklog()">🎲 ¿Qué juego hoy?</button>
-            <a th:href="@{/api/exportar}" class="btn btn-sec">⬇ Respaldo JSON</a>
+            <button type="button" class="btn-sec" onclick="abrirBitacora()">[ VER NOTA DE ARCHIVO ]</button>
+            <button type="button" onclick="girarRuletaBacklog()">🎲 ¿QUÉ JUEGO HOY?</button>
+            <a th:href="@{/api/exportar}" class="btn btn-sec">⬇ EXPORTAR .JSON</a>
         </div>
     </header>
 
     <!-- Dashboard de Estadísticas -->
     <div class="stats-grid">
         <a th:href="@{/biblioteca}" class="stat-card">
-            <span class="stat-card-title">Total</span>
+            <span class="stat-card-title">TOTAL_JUEGOS</span>
             <span class="stat-card-num" th:text="${stats.totalJuegos}">0</span>
         </a>
         <div class="stat-card">
-            <span class="stat-card-title">Horas</span>
+            <span class="stat-card-title">HRS_JUGADAS</span>
             <span class="stat-card-num red"><span th:text="${stats.totalHoras}">0</span>h</span>
         </div>
         <a th:href="@{/biblioteca(estado='JUGANDO')}" class="stat-card">
-            <span class="stat-card-title">Jugando</span>
-            <span class="stat-card-num" th:text="${stats.jugando}">0</span>
+            <span class="stat-card-title">JUGANDO</span>
+            <span class="stat-card-num red" th:text="${stats.jugando}">0</span>
         </a>
         <a th:href="@{/biblioteca(estado='BACKLOG')}" class="stat-card">
-            <span class="stat-card-title">Backlog</span>
-            <span class="stat-card-num" th:text="${stats.backlog}">0</span>
+            <span class="stat-card-title">BACKLOG</span>
+            <span class="stat-card-num ochre" th:text="${stats.backlog}">0</span>
         </a>
         <a th:href="@{/biblioteca(estado='COMPLETADO')}" class="stat-card">
-            <span class="stat-card-title">Terminados</span>
+            <span class="stat-card-title">COMPLETADOS</span>
             <span class="stat-card-num" th:text="${stats.completados}">0</span>
         </a>
+        <a th:href="@{/biblioteca(soloPlatinados='true')}" class="stat-card">
+            <span class="stat-card-title">🏆 PLATINOS</span>
+            <span class="stat-card-num plat" th:text="${stats.platinos}">0</span>
+        </a>
         <div class="stat-card">
-            <span class="stat-card-title">Nota Media</span>
+            <span class="stat-card-title">NOTA_MEDIA</span>
             <span class="stat-card-num red" th:text="${stats.promedioNota}">0.0</span>
         </div>
     </div>
 
-    <!-- #5 Spotlight Banner: Juegos en curso ahora -->
+    <!-- Spotlight Banner: Jugando ahora -->
     <div class="spotlight-bar" th:if="${!#lists.isEmpty(enCurso)}">
         <div class="spotlight-label">
-            <span class="pulse-dot"></span> Jugando ahora
+            <span class="pulse-dot"></span> ACTIVE_SESSION // JUGANDO
         </div>
         <div class="spotlight-items">
             <div class="spotlight-chip" th:each="activo : ${enCurso}">
                 <img th:src="${activo.portadaUrl}" alt="Portada"
-                    onerror="this.src='https://placehold.co/120x70/121216/ef4444?text=LT'" />
+                    onerror="this.src='https://placehold.co/120x70/0d0d10/dc2626?text=LT'" />
                 <div>
-                    <div style="font-size: 0.82rem; font-weight: 700;" th:text="${activo.titulo}">Juego</div>
-                    <div style="font-size: 0.7rem; color: #a1a1aa;"><span th:text="${activo.horasJugadas}">0</span> hrs
-                        jugadas</div>
+                    <div style="font-size: 0.8rem; font-weight: 700;" th:text="${activo.titulo}">Juego</div>
+                    <div style="font-size: 0.68rem; color: #9ca3af;"><span th:text="${activo.horasJugadas}">0</span> hrs
+                        registradas</div>
                 </div>
                 <form th:action="@{/biblioteca/{id}/sumar-hora(id=${activo.id})}" method="post" style="margin:0;">
                     <button type="submit" class="btn-sec btn-xs" title="Sumar 1 hora jugada">+1h</button>
@@ -642,14 +717,13 @@
         </div>
     </div>
 
-    <!-- Formulario colapsable (se abre solo si das clic o si estás editando un juego) -->
+    <!-- Formulario colapsable -->
     <details class="panel" th:open="${juegoForm.id != null}">
         <summary>
             <span
-                th:text="${juegoForm.id != null} ? '✎ Modificando: ' + ${juegoForm.titulo} : '＋ Registrar nuevo título en la bóveda'">＋
-                Registrar nuevo título</span>
-            <span style="font-family: Inter, sans-serif; font-size: 0.75rem; color: #a1a1aa; text-transform: none;">Clic
-                para desplegar / ocultar</span>
+                th:text="${juegoForm.id != null} ? '✎ EDITANDO REGISTRO: ' + ${juegoForm.titulo} : '＋ REGISTRAR NUEVO TÍTULO'">＋
+                REGISTRAR NUEVO TÍTULO</span>
+            <span style="font-size: 0.7rem; color: #9ca3af; text-transform: none;">[desplegar / ocultar]</span>
         </summary>
         <form th:action="@{/biblioteca/guardar}" th:object="${juegoForm}" method="post" class="form-grid">
             <input type="hidden" th:field="*{id}" />
@@ -681,26 +755,27 @@
             </select>
 
             <label class="check-fav"><input type="checkbox" th:field="*{esFavorito}" /> ★ Fav</label>
+            <label class="check-fav"><input type="checkbox" th:field="*{platinado}" /> 🏆 Platino</label>
             <button type="submit" th:text="${juegoForm.id != null} ? 'Actualizar' : 'Guardar'"></button>
             <a th:if="${juegoForm.id != null}" th:href="@{/biblioteca}" class="btn btn-sec">Cancelar</a>
         </form>
-        <small id="estadoFoto" style="color: #fca5a5; display: block; margin-top: 0.5rem; font-size: 0.78rem;"></small>
+        <small id="estadoFoto" style="color: #fca5a5; display: block; margin-top: 0.5rem; font-size: 0.74rem;"></small>
     </details>
 
     <!-- Barra compacta de Filtros Combinados + Patrón Strategy -->
     <div class="panel">
         <form th:action="@{/biblioteca}" method="get" class="filtros">
             <input type="text" name="busqueda" th:value="${busquedaActual}" placeholder="Buscar título o género..."
-                style="min-width: 175px;" />
+                style="min-width: 185px;" />
 
             <select name="estado">
-                <option value="">Todos los estados</option>
+                <option value="">Estado: TODOS</option>
                 <option th:each="est : ${estados}" th:value="${est}" th:text="${est}"
                     th:selected="${est == estadoActual}"></option>
             </select>
 
             <select name="plataforma">
-                <option value="">Todas las plataformas</option>
+                <option value="">Plataforma: TODAS</option>
                 <option th:each="plat : ${plataformas}" th:value="${plat}" th:text="${plat.etiqueta}"
                     th:selected="${plat == plataformaActual}"></option>
             </select>
@@ -719,6 +794,11 @@
                 <input type="checkbox" name="soloFavoritos" value="true" th:checked="${soloFavoritosActual}" /> Solo ★
             </label>
 
+            <label class="check-fav">
+                <input type="checkbox" name="soloPlatinados" value="true" th:checked="${soloPlatinadosActual}" /> Solo
+                🏆
+            </label>
+
             <button type="submit">Filtrar</button>
             <a th:href="@{/biblioteca}" class="btn btn-sec">Limpiar</a>
         </form>
@@ -726,20 +806,21 @@
 
     <!-- Estado vacío -->
     <div class="empty-state" th:if="${#lists.isEmpty(juegos)}">
-        <p style="margin: 0 0 0.7rem;">No hay títulos que coincidan con esos filtros.</p>
+        <p style="margin: 0 0 0.7rem;">[NO_RECORDS_FOUND] Ningún juego coincide con esa combinación de filtros.</p>
         <a th:href="@{/biblioteca}" class="btn btn-sec">Ver toda la biblioteca</a>
     </div>
 
     <!-- Cuadrícula Compacta Horizontal -->
     <div class="grid" th:if="${!#lists.isEmpty(juegos)}">
-        <div class="card juego-item" th:each="juego : ${juegos}" th:data-id="${juego.id}"
+        <div class="card juego-item" th:each="juego : ${juegos}"
+            th:classappend="${juego.platinado} ? 'is-platinum' : ''" th:data-id="${juego.id}"
             th:data-titulo="${juego.titulo}" th:data-estado="${juego.estado}" th:data-prioridad="${juego.prioridad}"
             th:data-plataforma="${juego.plataforma != null ? juego.plataforma.etiqueta : 'PC'}"
             th:data-portada="${juego.portadaUrl}" th:data-desc="${juego.descripcion}">
 
             <div class="cover-wrapper">
                 <img th:src="${juego.portadaUrl}" alt="Portada"
-                    onerror="this.src='https://placehold.co/400x300/121216/ef4444?text=LUDUS'" />
+                    onerror="this.src='https://placehold.co/400x300/0d0d10/dc2626?text=LUDUS'" />
                 <span class="fav-pill" th:if="${juego.esFavorito}">★ FAV</span>
                 <span class="plat-pill" th:if="${juego.plataforma != null}"
                     th:text="${juego.plataforma.etiqueta}">PC</span>
@@ -748,12 +829,17 @@
             <div class="card-right">
                 <div>
                     <div class="badges-row">
-                        <span class="badge" th:text="${juego.estado}">ESTADO</span>
+                        <span class="badge" th:if="${juego.estado != null}"
+                            th:classappend="${juego.estado.name() == 'BACKLOG'} ? 'badge-backlog' : ''"
+                            th:text="${juego.estado}">ESTADO</span>
+                        <span class="badge badge-platino" th:if="${juego.platinado}">🏆 PLATINO 100%</span>
                         <span class="badge badge-genre" th:if="${juego.genero != null and !juego.genero.isBlank()}"
                             th:text="${juego.genero}">GÉNERO</span>
                         <span class="badge badge-prio"
-                            th:if="${juego.estado.name() == 'BACKLOG' and juego.prioridad != null}"
+                            th:if="${juego.estado != null and juego.estado.name() == 'BACKLOG' and juego.prioridad != null}"
                             th:text="'PRIO ' + ${juego.prioridad.etiqueta}">PRIO</span>
+                        <span class="record-stamp"
+                            th:text="'REC_' + ${#numbers.formatInteger(juego.id, 3)}">REC_001</span>
                     </div>
                     <div class="title-row">
                         <h3 th:text="${juego.titulo}" th:title="${juego.titulo}">Título</h3>
@@ -764,11 +850,17 @@
                 </div>
 
                 <div class="card-footer">
-                    <span class="hours-tag">⏱ <span th:text="${juego.horasJugadas}">0</span> hrs</span>
+                    <span class="hours-tag">⏱ <span th:text="${juego.horasJugadas}">0</span> HRS</span>
                     <div class="actions">
                         <form th:action="@{/biblioteca/{id}/favorito(id=${juego.id})}" method="post">
                             <button type="submit" class="btn-sec btn-xs"
+                                th:title="${juego.esFavorito} ? 'Quitar favorito' : 'Marcar favorito'"
                                 th:text="${juego.esFavorito} ? 'Quitar ★' : '★'"></button>
+                        </form>
+                        <form th:action="@{/biblioteca/{id}/platino(id=${juego.id})}" method="post">
+                            <button type="submit" class="btn-sec btn-xs"
+                                th:title="${juego.platinado} ? 'Quitar Platino' : 'Marcar Platino 100%'"
+                                th:text="${juego.platinado} ? '🏆✓' : '🏆'"></button>
                         </form>
                         <a th:href="@{/biblioteca(editarId=${juego.id})}" class="btn btn-sec btn-xs">Editar</a>
                         <form th:action="@{/biblioteca/{id}/eliminar(id=${juego.id})}" method="post"
@@ -781,26 +873,49 @@
         </div>
     </div>
 
-    <!-- #2 Modal Ruleta Backlog -->
+    <!-- Modal Ruleta Backlog -->
     <div id="modalRuleta" class="modal-backdrop" onclick="if(event.target === this) cerrarRuleta()">
         <div class="modal-card">
             <div
-                style="font-family: 'Orbitron', sans-serif; font-size: 0.78rem; color: #fca5a5; letter-spacing: 0.08em; text-transform: uppercase;">
-                🎲 Selección del Backlog
+                style="font-size: 0.72rem; color: var(--ochre-ink); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700;">
+                // SELECCIÓN ALEATORIA DEL BACKLOG
             </div>
             <h3 id="ruletaTitulo"
-                style="font-family: 'Orbitron', sans-serif; font-size: 1.25rem; margin: 0.5rem 0 0.2rem;">Título</h3>
-            <div id="ruletaMeta" style="font-size: 0.78rem; color: #a1a1aa;">Plataforma · Prioridad</div>
+                style="font-family: 'Courier Prime', monospace; font-size: 1.35rem; text-transform: uppercase; margin: 0.45rem 0 0.2rem;">
+                Título</h3>
+            <div id="ruletaMeta" style="font-size: 0.75rem; color: #a1a1aa;">Plataforma · Prioridad</div>
             <img id="ruletaPortada" alt="Portada elegida" />
-            <p id="ruletaDesc" style="font-size: 0.84rem; color: #d4d4d8; margin: 0 0 1rem;"></p>
+            <p id="ruletaDesc" style="font-size: 0.8rem; color: #d4d4d8; margin: 0 0 1rem;"></p>
 
-            <div style="display: flex; gap: 0.6rem; justify-content: center;">
+            <div style="display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;">
                 <form id="formEmpezarRuleta" method="post" style="margin: 0;">
                     <input type="hidden" name="estado" value="JUGANDO" />
                     <button type="submit">▶ Empezar a jugar</button>
                 </form>
                 <button type="button" class="btn-sec" onclick="girarRuletaBacklog()">↻ Girar otra vez</button>
                 <button type="button" class="btn-sec" onclick="cerrarRuleta()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Nota de Archivo en papel (inspirado en las cartas escaneadas de clancy.html) -->
+    <div id="modalBitacora" class="modal-backdrop" onclick="if(event.target === this) cerrarBitacora()">
+        <div class="scanned-note">
+            <div class="note-stamp">LOG // VERIFIED</div>
+            <h3>026 12MOON — INFORME DE BÓVEDA</h3>
+            <p>
+                Registro personal de progreso. Cada título archivado representa horas invertidas, historias completadas
+                y retos al 100%.
+            </p>
+            <p id="resumenBitacora">
+                Calculando registros...
+            </p>
+            <p>
+                No dejes que el backlog te detenga: elige un objetivo y avanza un capítulo a la vez.
+            </p>
+            <div class="note-footer">
+                <span>LUDUS_TRACKER // OK</span>
+                <button type="button" class="btn-sec btn-xs" onclick="cerrarBitacora()">[ CERRAR ]</button>
             </div>
         </div>
     </div>
@@ -835,7 +950,6 @@
 
         inputTitulo.addEventListener("blur", () => autocompletarPortada(false));
 
-        // Lógica de Ruleta inteligente del Backlog (#2)
         function girarRuletaBacklog() {
             const tarjetas = Array.from(document.querySelectorAll(".juego-item"));
             const candidatos = tarjetas.filter(el => el.dataset.estado === "BACKLOG");
@@ -845,7 +959,6 @@
                 return;
             }
 
-            // Dar más peso a los de prioridad ALTA
             const bolsaPonderada = [];
             candidatos.forEach(juego => {
                 const peso = juego.dataset.prioridad === "ALTA" ? 3 : (juego.dataset.prioridad === "MEDIA" ? 2 : 1);
@@ -882,6 +995,18 @@
 
         function cerrarRuleta() {
             document.getElementById("modalRuleta").style.display = "none";
+        }
+
+        function abrirBitacora() {
+            const total = document.querySelectorAll(".juego-item").length;
+            const platinos = document.querySelectorAll(".juego-item.is-platinum").length;
+            const resumen = document.getElementById("resumenBitacora");
+            resumen.textContent = `Estado actual visible: ${total} juego(s) registrados en índice, con ${platinos} completado(s) al 100% (Platino).`;
+            document.getElementById("modalBitacora").style.display = "grid";
+        }
+
+        function cerrarBitacora() {
+            document.getElementById("modalBitacora").style.display = "none";
         }
     </script>
 </body>
